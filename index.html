@@ -1,0 +1,3835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TransferIA — Confianza que se transfiere</title>
+  <meta
+    name="description"
+    content="Presentación comercial interactiva de TransferIA. Más que leer un pantallazo, respaldamos los ingresos de tu negocio."
+  />
+
+  <!-- Tipografía oficial del Manual de Marca: Outfit (carga asíncrona no bloqueante) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;500;600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <!-- Estilos 100% autocontenidos: Paleta Oficial, Liquid Glass, Responsive Móvil/Escritorio y Animaciones -->
+  <style>
+    :root {
+      --brand-lavanda: #9e3efc;
+      --brand-picton: #39b7fa;
+      --brand-diamond: #ccffff;
+      --brand-mauve: #cc99ff;
+      --brand-white: #ffffff;
+      --brand-black: #000000;
+      --brand-deep: #280a5c;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .font-outfit {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+
+    /* =========================================================================
+     * PALETA OFICIAL Y FONDOS DE ESCENARIO
+     * ========================================================================= */
+    .brand-gradient {
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+    }
+
+    .brand-light-blue-stage {
+      background:
+        radial-gradient(circle at 14% 16%, rgba(255, 255, 255, 0.88) 0%, transparent 46%),
+        radial-gradient(circle at 86% 84%, rgba(204, 153, 255, 0.36) 0%, transparent 52%),
+        linear-gradient(144deg, #eafbff 0%, #ccf2ff 48%, #e2ecff 100%);
+    }
+
+    .bg-white-stage {
+      background-color: #ffffff;
+    }
+
+    .brand-gradient-text {
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* =========================================================================
+     * ESTRUCTURA PRINCIPAL DE LA PRESENTACIÓN (APP SHELL)
+     * ========================================================================= */
+    .deck-root {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      transition: background-color 0.45s ease;
+    }
+
+    .deck-backdrop {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .deck-header {
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+      height: 3.5rem;
+      padding: 0 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .deck-header {
+        height: 4.25rem;
+        padding: 0 2.25rem;
+      }
+    }
+
+    .header-logo-btn {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .header-logo-btn:hover {
+      opacity: 0.85;
+    }
+
+    .header-logo-svg {
+      height: 1.7rem;
+      width: auto;
+    }
+
+    @media (min-width: 640px) {
+      .header-logo-svg {
+        height: 2.05rem;
+      }
+    }
+
+    .deck-main {
+      position: relative;
+      z-index: 20;
+      flex: 1 1 0%;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .deck-stage {
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .deck-stage {
+        align-items: center;
+      }
+    }
+
+    .slide-wrap {
+      position: relative;
+      width: 100%;
+      margin-top: auto;
+      margin-bottom: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .slide-wrap {
+        padding: 1rem 2.75rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .slide-wrap {
+        padding: 1.1rem 4rem;
+      }
+    }
+
+    .deck-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 72rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (min-width: 1280px) {
+      .deck-shell {
+        max-width: 85rem;
+      }
+    }
+
+    /* =========================================================================
+     * TIPOGRAFÍA RESPONSIVA (MÓVIL -> PORTÁTIL -> PANTALLA COMPLETA)
+     * ========================================================================= */
+    .slide-title {
+      font-weight: 700;
+      font-size: 1.85rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #000000;
+    }
+
+    @media (min-width: 640px) {
+      .slide-title {
+        font-size: 2.75rem;
+        line-height: 1.06;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .slide-title {
+        font-size: 3.15rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .slide-title {
+        font-size: 3.55rem;
+      }
+    }
+
+    .slide-title-deep {
+      color: #280a5c;
+    }
+
+    .slide-title-sonia {
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: #000000;
+    }
+
+    @media (min-width: 640px) {
+      .slide-title-sonia {
+        font-size: 2.4rem;
+        line-height: 1.18;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .slide-title-sonia {
+        font-size: 2.85rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .slide-title-sonia {
+        font-size: 3.2rem;
+      }
+    }
+
+    .sonia-title-highlight {
+      display: inline-block;
+      margin-top: 0.25rem;
+    }
+
+    .slide-subtitle {
+      margin-top: 0.65rem;
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      color: rgba(0, 0, 0, 0.8);
+      max-width: 48rem;
+    }
+
+    @media (min-width: 640px) {
+      .slide-subtitle {
+        font-size: 1.35rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .slide-subtitle {
+        font-size: 1.55rem;
+      }
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      color: #000000;
+    }
+
+    @media (min-width: 640px) {
+      .card-title {
+        font-size: 1.45rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .card-title {
+        font-size: 1.65rem;
+      }
+    }
+
+    .card-desc {
+      margin-top: 0.65rem;
+      font-weight: 400;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: rgba(0, 0, 0, 0.8);
+    }
+
+    @media (min-width: 640px) {
+      .card-desc {
+        font-size: 1.06rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .card-desc {
+        font-size: 1.16rem;
+      }
+    }
+
+    /* =========================================================================
+     * PORTADA Y CIERRE (SLIDES 1 Y 10)
+     * ========================================================================= */
+    .cover-box {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .cover-box {
+        max-width: 460px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cover-box {
+        max-width: 520px;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .cover-box {
+        max-width: 600px;
+      }
+    }
+
+    .cover-logo-svg {
+      width: 100%;
+      height: auto;
+      max-height: 60vh;
+      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.16));
+    }
+
+    .closing-box {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 54rem;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .closing-box {
+        gap: 2.1rem;
+      }
+    }
+
+    .closing-iso {
+      width: 4rem;
+      height: 4rem;
+    }
+
+    @media (min-width: 640px) {
+      .closing-iso {
+        width: 5.25rem;
+        height: 5.25rem;
+      }
+    }
+
+    .closing-title {
+      font-weight: 700;
+      font-size: 2.6rem;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .closing-title {
+        font-size: 4rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .closing-title {
+        font-size: 4.75rem;
+      }
+    }
+
+    .closing-lead {
+      font-weight: 500;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      color: #ccffff;
+    }
+
+    @media (min-width: 640px) {
+      .closing-lead {
+        font-size: 2rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .closing-lead {
+        font-size: 2.35rem;
+      }
+    }
+
+    .closing-sub {
+      margin-top: 0.75rem;
+      font-weight: 400;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      color: #ffffff;
+      max-width: 42rem;
+    }
+
+    @media (min-width: 640px) {
+      .closing-sub {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* =========================================================================
+     * SISTEMA LIQUID GLASS Y TARJETAS DE CONTENIDO
+     * ========================================================================= */
+    .liquid-glass-card {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .liquid-glass-light {
+      background: linear-gradient(
+        148deg,
+        rgba(255, 255, 255, 0.74) 0%,
+        rgba(204, 255, 255, 0.32) 48%,
+        rgba(204, 153, 255, 0.26) 100%
+      );
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(158, 62, 252, 0.14),
+        0 20px 48px -20px rgba(158, 62, 252, 0.22),
+        0 0 0 1px rgba(158, 62, 252, 0.1);
+    }
+
+    .liquid-glass-thick {
+      border-width: 2.5px;
+    }
+
+    .lg-motion-calm:hover {
+      transform: translateY(-4px);
+      border-color: rgba(158, 62, 252, 0.35);
+    }
+
+    .lg-motion-frosted {
+      border-width: 1.5px;
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        0 16px 36px -18px rgba(40, 10, 92, 0.18);
+    }
+
+    .lg-motion-frosted:hover {
+      transform: translateY(-3px);
+      border-color: #ffffff;
+    }
+
+    .lg-motion-acoustic {
+      border-width: 1.5px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(255, 255, 255, 0.62) 100%
+      );
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+        0 14px 32px -18px rgba(40, 10, 92, 0.16);
+    }
+
+    .lg-motion-acoustic:hover {
+      transform: translateX(4px);
+      border-color: rgba(158, 62, 252, 0.35);
+    }
+
+    .lg-motion-editorial {
+      border-width: 1.5px;
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+        0 14px 34px -18px rgba(40, 10, 92, 0.15);
+    }
+
+    .lg-motion-editorial:hover {
+      transform: translateY(-4px);
+      border-color: rgba(158, 62, 252, 0.32);
+    }
+
+    .liquid-glass-active {
+      transform: translateY(-4px);
+      border-color: #ffffff !important;
+      box-shadow:
+        inset 0 3px 4px rgba(255, 255, 255, 1),
+        0 24px 54px -18px rgba(158, 62, 252, 0.32),
+        0 0 0 2px rgba(158, 62, 252, 0.35) !important;
+    }
+
+    .lg-motion-acoustic.liquid-glass-active {
+      transform: translateX(5px);
+    }
+
+    /* Haz de luz en órbita (Slide 5) */
+    .liquid-border-beam {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 3px;
+      pointer-events: none;
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      overflow: hidden;
+    }
+
+    .liquid-border-beam::before {
+      content: '';
+      position: absolute;
+      inset: -65%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 210deg,
+        rgba(158, 62, 252, 0.8) 260deg,
+        rgba(255, 255, 255, 0.98) 300deg,
+        rgba(57, 183, 250, 0.9) 335deg,
+        transparent 360deg
+      );
+      animation: borderOrbit 5.5s linear infinite;
+      animation-delay: var(--beam-delay, 0s);
+    }
+
+    .liquid-glass-sheen {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.55) 48%,
+        rgba(204, 255, 255, 0.35) 52%,
+        transparent 64%
+      );
+      transform: translateX(-115%) skewX(-14deg);
+      animation: glassSheenSweep 6.8s ease-in-out infinite;
+      animation-delay: var(--beam-delay, 0s);
+    }
+
+    .acoustic-bar {
+      pointer-events: none;
+      position: absolute;
+      left: 0;
+      top: 0.9rem;
+      bottom: 0.9rem;
+      width: 4px;
+      border-top-right-radius: 9999px;
+      border-bottom-right-radius: 9999px;
+      opacity: 0;
+      transform: scaleY(0.5);
+      transition: all 0.25s ease;
+    }
+
+    .liquid-glass-active .acoustic-bar,
+    .liquid-glass-card:hover .acoustic-bar {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .editorial-bar {
+      pointer-events: none;
+      position: absolute;
+      bottom: 0;
+      left: 1.5rem;
+      right: 1.5rem;
+      height: 3px;
+      border-radius: 9999px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .liquid-glass-active .editorial-bar,
+    .liquid-glass-card:hover .editorial-bar {
+      transform: scaleX(1);
+    }
+
+    .cursor-glow {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .card-inner-z {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+    }
+
+    /* =========================================================================
+     * CUADRÍCULAS DE DIAPOSITIVAS (MÓVIL -> ESCRITORIO)
+     * ========================================================================= */
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 640px) {
+      .section-stack {
+        gap: 2rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .section-stack {
+        gap: 2.5rem;
+      }
+    }
+
+    /* Slide 2 & Slide 5: 3 columnas */
+    .grid-3-equal {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3-equal {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .grid-3-equal {
+        gap: 1.85rem;
+      }
+    }
+
+    .pad-card-lg {
+      padding: 1.35rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .pad-card-lg {
+        padding: 1.85rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .pad-card-lg {
+        padding: 2.25rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .card-title-aligned {
+        min-height: 3.35rem;
+        display: flex;
+        align-items: flex-start;
+      }
+    }
+
+    /* Slide 3: 2x2 columnas */
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2-equal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .grid-2-equal {
+        gap: 1.75rem;
+      }
+    }
+
+    .pain-card-body {
+      padding: 1.15rem 1.25rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .pain-card-body {
+        padding: 1.55rem 1.75rem;
+        gap: 1.35rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .pain-card-body {
+        padding: 1.9rem 2rem;
+        gap: 1.6rem;
+      }
+    }
+
+    .pain-text {
+      font-weight: 500;
+      font-size: 1.02rem;
+      line-height: 1.38;
+      color: #280a5c;
+    }
+
+    @media (min-width: 640px) {
+      .pain-text {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .pain-text {
+        font-size: 1.35rem;
+      }
+    }
+
+    /* Cápsulas de íconos */
+    .icon-box {
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+      color: #9e3efc;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        0 10px 24px -8px rgba(158, 62, 252, 0.22);
+      transition: transform 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .icon-box {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 18px;
+        margin-bottom: 1.4rem;
+      }
+    }
+
+    .liquid-glass-card:hover .icon-box {
+      transform: scale(1.05);
+    }
+
+    .icon-box-3d {
+      flex-shrink: 0;
+      width: 4.35rem;
+      height: 4.35rem;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        0 12px 28px -10px rgba(40, 10, 92, 0.16);
+      transition: transform 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .icon-box-3d {
+        width: 5.25rem;
+        height: 5.25rem;
+        border-radius: 22px;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .icon-box-3d {
+        width: 5.75rem;
+        height: 5.75rem;
+      }
+    }
+
+    .icon-3d-svg {
+      width: 3.5rem;
+      height: 3.5rem;
+      filter: drop-shadow(0 8px 12px rgba(40, 10, 92, 0.2));
+    }
+
+    @media (min-width: 640px) {
+      .icon-3d-svg {
+        width: 4.25rem;
+        height: 4.25rem;
+      }
+    }
+
+    /* =========================================================================
+     * SLIDE 4 — LÍNEA DE TIEMPO PASO A PASO (ESCRITORIO Y MÓVIL)
+     * ========================================================================= */
+    .timeline-desktop {
+      display: none;
+      position: relative;
+      padding-top: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-desktop {
+        display: block;
+      }
+    }
+
+    .timeline-track {
+      pointer-events: none;
+      position: absolute;
+      top: 2.5rem;
+      left: 16.666%;
+      right: 16.666%;
+      height: 3px;
+      border-radius: 9999px;
+      background-color: rgba(204, 153, 255, 0.42);
+      overflow: hidden;
+    }
+
+    .timeline-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.45s ease;
+    }
+
+    .timeline-flow-beam {
+      position: absolute;
+      top: 0;
+      left: -24%;
+      width: 24%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #39b7fa, #ccffff, #9e3efc, transparent);
+      animation: timelineSweep 3.4s ease-in-out infinite;
+    }
+
+    .timeline-chevron {
+      pointer-events: none;
+      position: absolute;
+      top: 2.5rem;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      border: 1.5px solid rgba(204, 153, 255, 0.75);
+      color: rgba(158, 62, 252, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-chevron.passed {
+      border-color: #39b7fa;
+      color: #9e3efc;
+      box-shadow: 0 2px 6px rgba(57, 183, 250, 0.25);
+    }
+
+    .timeline-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-grid {
+        gap: 3rem;
+      }
+    }
+
+    .timeline-step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .step-badge-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-badge-halo {
+      pointer-events: none;
+      position: absolute;
+      inset: -0.65rem;
+      border-radius: 9999px;
+      opacity: 0.26;
+      filter: blur(10px);
+    }
+
+    .step-circle {
+      position: relative;
+      width: 4rem;
+      height: 4rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      background-color: #ffffff;
+      color: #9e3efc;
+      border: 2px solid #cc99ff;
+      transition: all 0.3s ease;
+    }
+
+    .step-circle.reached {
+      background-color: #9e3efc;
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 10px 24px -8px rgba(158, 62, 252, 0.45);
+    }
+
+    .step-circle.active {
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+      color: #ffffff;
+      border-color: transparent;
+      transform: scale(1.1);
+      box-shadow: 0 14px 32px -8px rgba(158, 62, 252, 0.55);
+    }
+
+    .step-stem {
+      width: 2px;
+      height: 1.65rem;
+      margin: 0.75rem 0;
+      border-radius: 9999px;
+      background-color: rgba(204, 153, 255, 0.55);
+      transition: background 0.3s ease;
+    }
+
+    .step-stem.reached {
+      background-color: rgba(158, 62, 252, 0.45);
+    }
+
+    .step-stem.active {
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+    }
+
+    .timeline-icon-box {
+      margin: 0 auto 1.25rem;
+      width: 6rem;
+      height: 6rem;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(204, 153, 255, 0.14) 0%, #ffffff 52%, rgba(204, 255, 255, 0.28) 100%);
+      border: 1.5px solid rgba(204, 153, 255, 0.32);
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .timeline-icon-box {
+        width: 6.75rem;
+        height: 6.75rem;
+      }
+    }
+
+    .timeline-icon-box.active {
+      border-color: rgba(57, 183, 250, 0.5);
+      box-shadow: 0 18px 40px -14px rgba(158, 62, 252, 0.28);
+      transform: scale(1.05);
+    }
+
+    .timeline-step-text {
+      font-size: 1.06rem;
+      line-height: 1.5;
+      color: rgba(0, 0, 0, 0.78);
+      font-weight: 400;
+      transition: color 0.25s ease;
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .timeline-step-text {
+        font-size: 1.2rem;
+      }
+    }
+
+    .timeline-step-text.active {
+      color: #000000;
+      font-weight: 500;
+    }
+
+    .timeline-underline {
+      margin: 1.1rem auto 0;
+      height: 3px;
+      width: 1.5rem;
+      border-radius: 9999px;
+      background-color: rgba(204, 153, 255, 0.55);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-underline.active {
+      width: 3.5rem;
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+    }
+
+    /* Timeline Móvil (< 768px) */
+    .timeline-mobile {
+      position: relative;
+      padding-left: 3.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-mobile {
+        display: none;
+      }
+    }
+
+    .timeline-mobile-track {
+      pointer-events: none;
+      position: absolute;
+      left: 1.25rem;
+      top: 1.35rem;
+      bottom: 1.35rem;
+      width: 3px;
+      border-radius: 9999px;
+      background-color: rgba(204, 153, 255, 0.42);
+      overflow: hidden;
+    }
+
+    .timeline-mobile-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      cursor: pointer;
+    }
+
+    .step-circle-mobile {
+      position: absolute;
+      left: -3.25rem;
+      top: 0;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      background-color: #ffffff;
+      color: #9e3efc;
+      border: 2px solid #cc99ff;
+      transition: all 0.25s ease;
+    }
+
+    .step-circle-mobile.reached {
+      background-color: #9e3efc;
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .step-circle-mobile.active {
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+      color: #ffffff;
+      border-color: transparent;
+      transform: scale(1.06);
+    }
+
+    .timeline-mobile-card {
+      width: 100%;
+      border-radius: 20px;
+      padding: 0.9rem 1rem;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px solid rgba(204, 153, 255, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* =========================================================================
+     * SLIDE 6 & SLIDE 9 — MARCO DE PRODUCTO SONIA + DISTRIBUCIÓN
+     * ========================================================================= */
+    .grid-sonia-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .grid-sonia-hero {
+        grid-template-columns: 5fr 7fr;
+        gap: 2.25rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-sonia-hero {
+        gap: 3rem;
+      }
+    }
+
+    .sonia-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      border-radius: 28px;
+      padding: 0.65rem;
+      background-color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 2px solid #ffffff;
+      box-shadow: 0 24px 56px -22px rgba(40, 10, 92, 0.22);
+    }
+
+    @media (min-width: 768px) {
+      .sonia-frame {
+        max-width: 410px;
+        padding: 0.75rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .sonia-frame {
+        max-width: 450px;
+      }
+    }
+
+    .sonia-frame-compact {
+      max-width: 240px;
+    }
+
+    @media (min-width: 1024px) {
+      .sonia-frame-compact {
+        max-width: 320px;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .sonia-frame-compact {
+        max-width: 360px;
+      }
+    }
+
+    .sonia-stage {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(148deg, #d7b8ff 0%, #c8ccff 48%, #a3e3ff 100%);
+    }
+
+    @media (min-width: 640px) {
+      .sonia-stage {
+        height: 320px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .sonia-stage {
+        height: 410px;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .sonia-stage {
+        height: 455px;
+      }
+    }
+
+    .sonia-stage-compact {
+      height: 185px;
+    }
+
+    @media (min-width: 640px) {
+      .sonia-stage-compact {
+        height: 220px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .sonia-stage-compact {
+        height: 360px;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .sonia-stage-compact {
+        height: 410px;
+      }
+    }
+
+    .sonia-stage-dark {
+      background: radial-gradient(circle at 50% 42%, #24193c 0%, #0d0818 100%);
+    }
+
+    .sonia-img {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.75rem;
+      filter: drop-shadow(0 18px 24px rgba(40, 10, 92, 0.24));
+    }
+
+    @media (min-width: 640px) {
+      .sonia-img {
+        padding: 1.25rem;
+      }
+    }
+
+    .sonia-img-dark {
+      padding: 0.35rem;
+      border-radius: 16px;
+    }
+
+    .sonia-shadow {
+      pointer-events: none;
+      position: absolute;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56%;
+      height: 1.5rem;
+      border-radius: 9999px;
+      background-color: rgba(40, 10, 92, 0.22);
+      filter: blur(14px);
+    }
+
+    .acoustic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .acoustic-list {
+        gap: 0.9rem;
+      }
+    }
+
+    .acoustic-item-body {
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+    }
+
+    @media (min-width: 640px) {
+      .acoustic-item-body {
+        padding: 1.25rem 1.5rem;
+        gap: 1.2rem;
+      }
+    }
+
+    .acoustic-icon {
+      width: 2.85rem;
+      height: 2.85rem;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #ffffff;
+      color: #9e3efc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .acoustic-icon {
+        width: 3.35rem;
+        height: 3.35rem;
+        border-radius: 18px;
+      }
+    }
+
+    .acoustic-icon.active {
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 12px 26px -8px rgba(158, 62, 252, 0.45);
+    }
+
+    /* =========================================================================
+     * SLIDE 7 — DIFERENCIALES (3 ARRIBA + 2 ABAJO)
+     * ========================================================================= */
+    .grid-diff {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .grid-diff {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+      .diff-span-2 {
+        grid-column: span 2 / span 2;
+      }
+      .diff-span-3 {
+        grid-column: span 3 / span 3;
+      }
+    }
+
+    .diff-card-body {
+      padding: 1.1rem 1.2rem;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .diff-card-body {
+        padding: 1.5rem 1.65rem;
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .diff-card-body {
+        padding: 1.85rem 2rem;
+      }
+    }
+
+    .diff-icon {
+      flex-shrink: 0;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 14px;
+      background-color: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #ffffff;
+      color: #9e3efc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px -8px rgba(158, 62, 252, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    @media (min-width: 768px) {
+      .diff-icon {
+        width: 3.15rem;
+        height: 3.15rem;
+        border-radius: 16px;
+        margin-bottom: 1rem;
+      }
+    }
+
+    .diff-icon.active {
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+     * SLIDES 8 Y 9 — TARJETAS DE PRECIOS EN 3 COLUMNAS + NOTAS INFERIORES
+     * ========================================================================= */
+    .grid-sonia-pricing {
+      margin-top: 1.35rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .grid-sonia-pricing {
+        margin-top: 1.85rem;
+        grid-template-columns: 3.6fr 8.4fr;
+        gap: 1.85rem;
+      }
+    }
+
+    .grid-pricing-3 {
+      margin-top: 1.45rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+
+    .grid-pricing-3-flush {
+      margin-top: 0;
+    }
+
+    @media (min-width: 768px) {
+      .grid-pricing-3 {
+        margin-top: 2rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
+      .grid-pricing-3-flush {
+        margin-top: 0;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .grid-pricing-3 {
+        gap: 1.75rem;
+      }
+    }
+
+    .pricing-card {
+      position: relative;
+      height: 100%;
+      border-radius: 26px;
+      padding: 1.45rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .pricing-card {
+        padding: 1.75rem 1.65rem;
+      }
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .pricing-card {
+        padding: 2.15rem 1.95rem;
+      }
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .pricing-card-white {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1.5px solid rgba(204, 153, 255, 0.35);
+      box-shadow: 0 22px 50px -22px rgba(40, 10, 92, 0.16);
+    }
+
+    .pricing-card-white:hover {
+      border-color: rgba(57, 183, 250, 0.55);
+      box-shadow: 0 28px 60px -20px rgba(158, 62, 252, 0.22);
+    }
+
+    .pricing-card-featured {
+      margin-top: 0.5rem;
+      background: linear-gradient(155deg, #39b7fa 0%, #6f6df9 46%, #9e3efc 100%);
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+      box-shadow: 0 28px 60px -18px rgba(158, 62, 252, 0.45);
+    }
+
+    @media (min-width: 768px) {
+      .pricing-card-featured {
+        margin-top: 0;
+      }
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -0.9rem;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.32rem 0.95rem;
+      border-radius: 9999px;
+      background-color: #130c24;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 600;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .plan-name {
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: #130c24;
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .plan-name {
+        font-size: 1.65rem;
+      }
+    }
+
+    .pricing-card-featured .plan-name {
+      color: #ffffff;
+    }
+
+    .plan-ideal {
+      margin-top: 0.3rem;
+      font-weight: 400;
+      font-size: 0.92rem;
+      color: rgba(19, 12, 36, 0.62);
+    }
+
+    .pricing-card-featured .plan-ideal {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .plan-price-row {
+      margin-top: 1.15rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .plan-price-row {
+        margin-top: 1.5rem;
+        margin-bottom: 1.65rem;
+      }
+    }
+
+    .price-amount {
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #130c24;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .price-amount {
+        font-size: 2.55rem;
+      }
+    }
+
+    .pricing-card-featured .price-amount {
+      color: #ffffff;
+    }
+
+    .price-period {
+      font-weight: 500;
+      font-size: 0.92rem;
+      color: rgba(19, 12, 36, 0.6);
+    }
+
+    .pricing-card-featured .price-period {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .plan-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.94rem;
+      line-height: 1.38;
+      color: rgba(19, 12, 36, 0.84);
+    }
+
+    @media (min-width: 1280px) and (min-height: 760px) {
+      .plan-feature-item {
+        font-size: 1.05rem;
+        gap: 0.7rem;
+      }
+    }
+
+    .pricing-card-featured .plan-feature-item {
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 1.05rem;
+      height: 1.05rem;
+      color: #6b4ce6;
+    }
+
+    .pricing-card-featured .check-icon {
+      color: #ffffff;
+    }
+
+    /* Notas inferiores de planes */
+    .grid-notes-3 {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .grid-notes-3 {
+        margin-top: 1.75rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    .grid-notes-2 {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .grid-notes-2 {
+        margin-top: 1.65rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    .note-pill {
+      border-radius: 18px;
+      padding: 0.8rem 1rem;
+      background: linear-gradient(
+        138deg,
+        rgba(158, 62, 252, 0.13) 0%,
+        rgba(116, 104, 250, 0.11) 50%,
+        rgba(57, 183, 250, 0.16) 100%
+      );
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(158, 62, 252, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .note-icon-box {
+      flex-shrink: 0;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid #ffffff;
+      color: #6b21c8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note-text {
+      font-weight: 500;
+      font-size: 0.88rem;
+      line-height: 1.38;
+      color: #240a4d;
+    }
+
+    @media (min-width: 1280px) {
+      .note-text {
+        font-size: 0.96rem;
+      }
+    }
+
+    /* =========================================================================
+     * FLECHAS LATERALES, PIE DE PÁGINA Y MODAL DE VISTA GENERAL
+     * ========================================================================= */
+    .nav-arrow {
+      display: none;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 9999px;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .nav-arrow {
+        display: flex;
+      }
+    }
+
+    .nav-arrow-prev {
+      left: 1rem;
+    }
+
+    .nav-arrow-next {
+      right: 1rem;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-arrow-prev {
+        left: 1.5rem;
+      }
+      .nav-arrow-next {
+        right: 1.5rem;
+      }
+    }
+
+    .nav-arrow-dark {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .nav-arrow-dark:hover {
+      background-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .nav-arrow-light {
+      background-color: rgba(255, 255, 255, 0.88);
+      color: #9e3efc;
+      border: 1px solid rgba(204, 153, 255, 0.55);
+      box-shadow: 0 2px 8px rgba(40, 10, 92, 0.08);
+    }
+
+    .nav-arrow-light:hover {
+      border-color: #39b7fa;
+    }
+
+    .deck-footer {
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+      padding: 0.45rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 640px) {
+      .deck-footer {
+        padding: 0.5rem 2rem 1rem;
+        gap: 0.7rem;
+      }
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 72rem;
+      height: 2px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background-color: rgba(204, 153, 255, 0.35);
+    }
+
+    @media (min-width: 1280px) {
+      .progress-track {
+        max-width: 85rem;
+      }
+    }
+
+    .progress-track-dark {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .progress-fill {
+      height: 100%;
+      transition: width 0.45s ease;
+    }
+
+    .footer-bar {
+      width: 100%;
+      max-width: 72rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 1280px) {
+      .footer-bar {
+        max-width: 85rem;
+      }
+    }
+
+    .dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .dots-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.32rem;
+    }
+
+    @media (min-width: 640px) {
+      .dots-nav {
+        gap: 0.5rem;
+      }
+    }
+
+    .dot-btn {
+      height: 0.55rem;
+      width: 0.55rem;
+      border-radius: 9999px;
+      background-color: rgba(204, 153, 255, 0.72);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .dot-btn {
+        height: 0.625rem;
+        width: 0.625rem;
+      }
+    }
+
+    .dot-btn.dark {
+      background-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .dot-btn.active {
+      width: 1.5rem;
+      background: linear-gradient(135deg, #9e3efc 0%, #39b7fa 100%);
+    }
+
+    @media (min-width: 640px) {
+      .dot-btn.active {
+        width: 2rem;
+      }
+    }
+
+    .dot-btn.dark.active {
+      background: #ffffff;
+    }
+
+    .mobile-nav-btn {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: #9e3efc;
+      border: 1px solid rgba(204, 153, 255, 0.6);
+      box-shadow: 0 2px 6px rgba(40, 10, 92, 0.08);
+      cursor: pointer;
+    }
+
+    .mobile-nav-btn.dark {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .mobile-nav-btn.disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .mobile-nav-btn {
+        display: none;
+      }
+    }
+
+    .slide-counter {
+      justify-self: end;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+      color: #9e3efc;
+    }
+
+    @media (min-width: 640px) {
+      .slide-counter {
+        font-size: 0.88rem;
+      }
+    }
+
+    .slide-counter.dark {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* =========================================================================
+     * ORBES AMBIENTALES Y ANIMACIONES DE ENTRADA
+     * ========================================================================= */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    .ambient-watermark {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.055;
+      animation: floatWatermark 14s ease-in-out infinite;
+    }
+
+    @keyframes borderOrbit {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes glassSheenSweep {
+      0%, 62% { transform: translateX(-125%) skewX(-14deg); opacity: 0; }
+      74% { opacity: 0.9; }
+      100% { transform: translateX(135%) skewX(-14deg); opacity: 0; }
+    }
+
+    @keyframes glassBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes timelineSweep {
+      0% { left: -24%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { left: 102%; opacity: 0; }
+    }
+
+    @keyframes stageGlideForward {
+      0% { opacity: 0; transform: translateX(22px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes stageGlideBackward {
+      0% { opacity: 0; transform: translateX(-22px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes stageGlideDown {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes stageGlideUp {
+      0% { opacity: 0; transform: translateY(-22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes revealUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes coverFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes floatWatermark {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .slide-stage-forward { animation: stageGlideForward 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .slide-stage-backward { animation: stageGlideBackward 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .slide-stage-down { animation: stageGlideDown 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .slide-stage-up { animation: stageGlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .reveal-up { animation: revealUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) both; }
+    .animate-cover-float { animation: coverFloat 6s ease-in-out infinite; }
+    .animate-icon-float { animation: iconFloat 4.6s ease-in-out infinite; }
+    .animate-glass-bob { animation: glassBob 5.8s ease-in-out infinite; }
+    .float-delay-0 { animation-delay: 0s; }
+    .float-delay-1 { animation-delay: -1.2s; }
+    .float-delay-2 { animation-delay: -2.4s; }
+    .float-delay-3 { animation-delay: -3.6s; }
+  </style>
+</head>
+<body>
+  <div id="deck-root" class="deck-root font-outfit brand-gradient">
+    <!-- Fondo ambiental a pantalla completa -->
+    <div id="slide-backdrop" class="deck-backdrop" aria-hidden="true"></div>
+
+    <!-- Encabezado limpio (solo logotipo en slides interiores) -->
+    <header class="deck-header">
+      <div id="header-logo-slot"></div>
+    </header>
+
+    <!-- Escenario principal -->
+    <main id="stage-scroll" class="deck-main">
+      <div id="slide-stage" class="deck-stage"></div>
+    </main>
+
+    <!-- Flechas laterales para escritorio -->
+    <button
+      id="btn-prev"
+      type="button"
+      aria-label="Diapositiva anterior"
+      class="nav-arrow nav-arrow-prev"
+    ></button>
+
+    <button
+      id="btn-next"
+      type="button"
+      aria-label="Siguiente diapositiva"
+      class="nav-arrow nav-arrow-next"
+    ></button>
+
+    <!-- Pie de navegación: barra de progreso, controles móviles, puntos y numeración -->
+    <footer class="deck-footer">
+      <div id="progress-track" class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill" style="width: 10%"></div>
+      </div>
+
+      <div class="footer-bar">
+        <div aria-hidden="true"></div>
+
+        <div class="dots-row">
+          <button
+            id="btn-prev-mobile"
+            type="button"
+            aria-label="Diapositiva anterior"
+            class="mobile-nav-btn"
+          ></button>
+
+          <nav id="slide-dots" aria-label="Navegación de diapositivas" class="dots-nav"></nav>
+
+          <button
+            id="btn-next-mobile"
+            type="button"
+            aria-label="Siguiente diapositiva"
+            class="mobile-nav-btn"
+          ></button>
+        </div>
+
+        <div id="slide-counter" class="slide-counter">01 / 10</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 1. CONTENIDOS OFICIALES DE TRANSFERIA (10 DIAPOSITIVAS)
+       * ========================================================================= */
+
+      const SLIDE_META = [
+        { id: 'slide-1', title: 'Transfer IA', theme: 'brand' },
+        { id: 'slide-2', title: '¿Cómo nace Transfer IA?', theme: 'light' },
+        { id: 'slide-3', title: '¡Lo que pasa hoy en tu mostrador!', theme: 'light-blue' },
+        { id: 'slide-4', title: '¿Cómo funciona Transfer IA?', theme: 'light' },
+        { id: 'slide-5', title: 'El Centro de Control de tus ingresos', theme: 'light' },
+        { id: 'slide-6', title: 'Conoce a SonIA', theme: 'light' },
+        { id: 'slide-7', title: 'Nuestro Diferencial #1', theme: 'light' },
+        { id: 'slide-8', title: 'Planes y Precios', theme: 'light' },
+        { id: 'slide-9', title: '¿Quieres que SonIA haga parte de tu equipo?', theme: 'light' },
+        { id: 'slide-10', title: '¿Quieres probar?', theme: 'brand' },
+      ];
+
+      const ORIGIN_ITEMS = [
+        {
+          icon: 'shield-check',
+          title: 'Solidez y confianza',
+          description:
+            'Nacemos dentro de T-Evolvers para acompañar el crecimiento de los comercios con tecnología segura.',
+        },
+        {
+          icon: 'check-circle-2',
+          title: 'Protección real en cada venta',
+          description:
+            'No nos limitamos a leer un comprobante o mostrar una alerta; confirmamos que el dinero realmente ingresó a tu cuenta.',
+        },
+        {
+          icon: 'lock',
+          title: 'Certeza antes de entregar',
+          description:
+            'Te damos la información y el respaldo que necesitas antes de despachar tus productos o servicios, blindando tu caja contra comprobantes falsos.',
+        },
+      ];
+
+      const COUNTER_PAINS = [
+        {
+          id: 'fake-receipt',
+          text: 'Pantallazos editados o comprobantes falsos que pasan desapercibidos.',
+        },
+        {
+          id: 'borrowed-phone',
+          text: 'Cajeros pidiéndote el celular prestado en plena hora pico.',
+        },
+        {
+          id: 'slow-lines',
+          text: 'Filas frenadas esperando confirmación del dueño.',
+        },
+        {
+          id: 'night-closing',
+          text: 'Cierres de turno que se extienden sumando transferencias una por una.',
+        },
+      ];
+
+      const HOW_IT_WORKS_STEPS = [
+        {
+          step: 1,
+          text: 'Tomas foto al comprobante y lo mandas al chat de TransferIA por WhatsApp.',
+        },
+        {
+          step: 2,
+          text: 'TransferIA toma la notificación real de tu banco (por correo o SMS en iOS/Android) y la cruza con el comprobante en segundos.',
+        },
+        {
+          step: 3,
+          text: 'Confirmación al instante: Te avisamos en WhatsApp si el pago sí entró o si la imagen fue alterada.',
+        },
+      ];
+
+      const CONTROL_CENTER_ITEMS = [
+        {
+          id: 'live-board',
+          icon: 'activity',
+          title: 'Tablero en vivo',
+          description:
+            'Mira cada pago al instante y filtra por estado, fecha o línea desde el celular, en la moto o en tu casa.',
+        },
+        {
+          id: 'multi-whatsapp',
+          icon: 'message-square',
+          title: 'Multi-línea WhatsApp',
+          description:
+            'Conecta varias líneas y revisa mensajes entregados, leídos y respondidos.',
+        },
+        {
+          id: 'excel-reports',
+          icon: 'file-spreadsheet',
+          title: 'Reportes en Excel a un clic',
+          description:
+            'Descarga tu cierre diario filtrado por fechas o estado sin sumar a mano.',
+        },
+      ];
+
+      const SONIA_ITEMS = [
+        {
+          id: 'anti-fraud-screen',
+          icon: 'qr-code',
+          title: 'Pantalla digital anti-fraude',
+          description: 'Proyecta tu QR sin riesgo de que peguen otro encima.',
+        },
+        {
+          id: 'voice-alert',
+          icon: 'volume-2',
+          title: 'Confirmación en voz alta',
+          description:
+            'Canta cada transferencia real apenas entra al banco, sin necesidad de que el cliente envíe pantallazo.',
+        },
+        {
+          id: 'full-backup',
+          icon: 'smartphone',
+          title: 'Respaldo total',
+          description: 'Todo queda registrado también en tu WhatsApp y en tu tablero.',
+        },
+      ];
+
+      const DIFFERENTIAL_ITEMS = [
+        {
+          icon: 'key-round',
+          title: '0 claves bancarias',
+          description:
+            'Jamás pedimos contraseñas ni nos conectamos directo a tus cuentas.',
+        },
+        {
+          icon: 'landmark',
+          title: 'Tu dinero va directo a tu cuenta bancaria',
+          description:
+            'No somos intermediarios ni retenedores; el 100% de cada venta entra directo a tu banco.',
+        },
+        {
+          icon: 'percent',
+          title: '0% de comisión por transacción',
+          description:
+            'No te cobramos porcentajes sobre tus ventas; pagas únicamente tu plan fijo.',
+        },
+        {
+          icon: 'file-check-2',
+          title: 'Sin cláusulas de permanencia',
+          description:
+            'Te quedas con nosotros por los resultados en tu mostrador, no por un contrato de permanencia.',
+        },
+        {
+          icon: 'headphones',
+          title: 'Soporte local',
+          description: 'Acompañamiento directo de nuestro equipo 24/7.',
+        },
+      ];
+
+      const PRICING_PLANS = [
+        {
+          plan: 'Emprende',
+          idealFor: 'Negocios que arrancan',
+          price: '$24.900',
+          period: '/ mes',
+          features: ['400 verificaciones al mes', 'Líneas ilimitadas', 'Reportes Excel'],
+          featured: false,
+        },
+        {
+          plan: 'Económico',
+          idealFor: 'Tiendas con movimiento',
+          price: '$49.900',
+          period: '/ mes',
+          features: ['800 verificaciones al mes', 'Líneas ilimitadas', 'Soporte prioritario'],
+          featured: false,
+        },
+        {
+          plan: 'Básico',
+          badge: 'El más elegido',
+          idealFor: 'El más elegido',
+          price: '$79.900',
+          period: '/ mes',
+          features: [
+            '1.600 verificaciones al mes',
+            'Varias cuentas bancarias',
+            'Soporte WhatsApp',
+          ],
+          featured: true,
+        },
+      ];
+
+      const PRICING_SONIA_PLANS = [
+        {
+          plan: 'Emprende + 1 SonIA',
+          idealFor: 'Negocios que arrancan',
+          price: '$44.900',
+          period: '/ mes',
+          features: [
+            '400 verificaciones al mes',
+            '1 Dispositivo SonIA',
+            'Líneas ilimitadas',
+            'Reportes Excel',
+          ],
+          featured: false,
+        },
+        {
+          plan: 'Económico + 1 SonIA',
+          idealFor: 'Tiendas con movimiento',
+          price: '$69.900',
+          period: '/ mes',
+          features: [
+            '800 verificaciones al mes',
+            '1 Dispositivo SonIA',
+            'Líneas ilimitadas',
+            'Soporte prioritario',
+          ],
+          featured: false,
+        },
+        {
+          plan: 'Básico + 1 SonIA',
+          badge: 'El más elegido',
+          idealFor: 'El más elegido',
+          price: '$99.900',
+          period: '/ mes',
+          features: [
+            '1.600 verificaciones al mes',
+            '1 Dispositivo SonIA',
+            'Varias cuentas bancarias',
+            'Soporte WhatsApp',
+          ],
+          featured: true,
+        },
+      ];
+
+      /* =========================================================================
+       * 2. ESTADO GLOBAL Y REFERENCIAS DOM
+       * ========================================================================= */
+
+      const state = {
+        currentSlide: 0,
+        direction: 1,
+        transitionAxis: 'horizontal',
+        soniaSrc: '',
+        soniaReady: false,
+        slide2Selected: null,
+        slide3Focused: null,
+        slide4Step: 0,
+        slide5Selected: null,
+        slide6Selected: SONIA_ITEMS[0].id,
+        slide7Selected: null,
+      };
+
+      const els = {
+        root: document.getElementById('deck-root'),
+        backdrop: document.getElementById('slide-backdrop'),
+        headerLogo: document.getElementById('header-logo-slot'),
+        stageScroll: document.getElementById('stage-scroll'),
+        slideStage: document.getElementById('slide-stage'),
+        btnPrev: document.getElementById('btn-prev'),
+        btnNext: document.getElementById('btn-next'),
+        btnPrevMobile: document.getElementById('btn-prev-mobile'),
+        btnNextMobile: document.getElementById('btn-next-mobile'),
+        progressTrack: document.getElementById('progress-track'),
+        progressFill: document.getElementById('progress-fill'),
+        slideDots: document.getElementById('slide-dots'),
+        slideCounter: document.getElementById('slide-counter'),
+      };
+
+      /* =========================================================================
+       * 3. DESCUBRIMIENTO AUTOMÁTICO DE LA FOTO DE SONIA (LOCAL + GITHUB)
+       * ========================================================================= */
+
+      const SONIA_IMAGE_CANDIDATES = [
+        'sonia.png',
+        'sonia.png.png',
+        'sonia.png.jpg',
+        'sonia.jpg',
+        'sonia.jpeg',
+        'sonia.webp',
+        'https://raw.githubusercontent.com/transferia-co/presentacion-comercial/main/sonia.png',
+        'https://raw.githubusercontent.com/transferia-co/presentacion-comercial/main/sonia.png.png',
+        'https://raw.githubusercontent.com/transferia-co/presentacion-comercial/main/sonia.png.jpg',
+        'https://raw.githubusercontent.com/transferia-co/presentacion-comercial/main/sonia.jpg',
+      ];
+
+      function probeImageUrl(url) {
+        return new Promise(function (resolve) {
+          const tester = new Image();
+          tester.onload = function () {
+            resolve(url);
+          };
+          tester.onerror = function () {
+            resolve(null);
+          };
+          tester.src = url;
+        });
+      }
+
+      async function discoverSoniaImage() {
+        const fastResults = await Promise.all(
+          SONIA_IMAGE_CANDIDATES.slice(0, 6).map(probeImageUrl)
+        );
+        const fastMatch = fastResults.find(Boolean);
+        if (fastMatch) {
+          state.soniaSrc = fastMatch;
+          state.soniaReady = true;
+          if (state.currentSlide === 5 || state.currentSlide === 8) renderSlide();
+          return;
+        }
+
+        const fallbackResults = await Promise.all(
+          SONIA_IMAGE_CANDIDATES.slice(6).map(probeImageUrl)
+        );
+        const fallbackMatch = fallbackResults.find(Boolean);
+        if (fallbackMatch) {
+          state.soniaSrc = fallbackMatch;
+          state.soniaReady = true;
+          if (state.currentSlide === 5 || state.currentSlide === 8) renderSlide();
+          return;
+        }
+
+        try {
+          const resp = await fetch(
+            'https://api.github.com/repos/transferia-co/presentacion-comercial/contents/'
+          );
+          if (resp.ok) {
+            const files = await resp.json();
+            if (Array.isArray(files)) {
+              const imgFile = files.find(function (f) {
+                return (
+                  f &&
+                  typeof f.name === 'string' &&
+                  /\.(png|jpe?g|webp)$/i.test(f.name)
+                );
+              });
+              if (imgFile && imgFile.download_url) {
+                const verified = await probeImageUrl(imgFile.download_url);
+                if (verified) {
+                  state.soniaSrc = verified;
+                  state.soniaReady = true;
+                  if (state.currentSlide === 5 || state.currentSlide === 8) renderSlide();
+                }
+              }
+            }
+          }
+        } catch (_err) {
+          /* Sin conexión externa */
+        }
+      }
+
+      function renderSoniaVisual(compact) {
+        const isDarkBg =
+          state.soniaReady && /\.jpe?g(\?|$)/i.test(state.soniaSrc);
+        const frameClass = 'sonia-frame' + (compact ? ' sonia-frame-compact' : '');
+        const stageClass =
+          'sonia-stage' +
+          (compact ? ' sonia-stage-compact' : '') +
+          (isDarkBg ? ' sonia-stage-dark' : '');
+        const imgClass = 'sonia-img' + (isDarkBg ? ' sonia-img-dark' : '');
+
+        const inner = state.soniaReady
+          ? (!isDarkBg ? '<div class="sonia-shadow" aria-hidden="true"></div>' : '') +
+            '<img src="' +
+            state.soniaSrc +
+            '" alt="SonIA — Dispositivo TransferIA" class="' +
+            imgClass +
+            '" />'
+          : '<div style="text-align:center;padding:1.25rem;color:#280a5c;font-weight:600;">SonIA · TransferIA</div>';
+
+        return (
+          '<div class="' +
+          frameClass +
+          '">' +
+          '<div class="' +
+          stageClass +
+          '">' +
+          inner +
+          '</div>' +
+          '</div>'
+        );
+      }
+
+      /* =========================================================================
+       * 4. ICONOS VECTORIALES E ÍCONOS 3D DE MARCA
+       * ========================================================================= */
+
+      function iconSvg(name, sizePx, strokeWidth) {
+        const s = sizePx || 22;
+        const sw = strokeWidth || 2;
+        const base =
+          'xmlns="http://www.w3.org/2000/svg" width="' +
+          s +
+          '" height="' +
+          s +
+          '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
+          sw +
+          '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+
+        switch (name) {
+          case 'chevron-left':
+            return '<svg ' + base + '><path d="m15 18-6-6 6-6"/></svg>';
+          case 'chevron-right':
+            return '<svg ' + base + '><path d="m9 18 6-6-6-6"/></svg>';
+          case 'check':
+            return '<svg ' + base + ' class="check-icon"><path d="M20 6 9 17l-5-5"/></svg>';
+          case 'shield-check':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>'
+            );
+          case 'check-circle-2':
+            return (
+              '<svg ' +
+              base +
+              '><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'
+            );
+          case 'lock':
+            return (
+              '<svg ' +
+              base +
+              '><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+            );
+          case 'activity':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>'
+            );
+          case 'message-square':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+            );
+          case 'file-spreadsheet':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>'
+            );
+          case 'qr-code':
+            return (
+              '<svg ' +
+              base +
+              '><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>'
+            );
+          case 'volume-2':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>'
+            );
+          case 'smartphone':
+            return (
+              '<svg ' +
+              base +
+              '><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>'
+            );
+          case 'key-round':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>'
+            );
+          case 'landmark':
+            return (
+              '<svg ' +
+              base +
+              '><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>'
+            );
+          case 'percent':
+            return (
+              '<svg ' +
+              base +
+              '><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>'
+            );
+          case 'file-check-2':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/></svg>'
+            );
+          case 'headphones':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>'
+            );
+          case 'credit-card':
+            return (
+              '<svg ' +
+              base +
+              '><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>'
+            );
+          case 'sparkles':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>'
+            );
+          case 'building-2':
+            return (
+              '<svg ' +
+              base +
+              '><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>'
+            );
+          default:
+            return '';
+        }
+      }
+
+      /* Logotipos oficiales TransferIA */
+      function transferIAIsotypeSvg(className, variant) {
+        const gradId = 'isoGrad-' + Math.random().toString(36).slice(2, 7);
+        const fill = variant === 'white' ? '#ffffff' : 'url(#' + gradId + ')';
+        const defs =
+          variant !== 'white'
+            ? '<defs><linearGradient id="' +
+              gradId +
+              '" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9e3efc"/><stop offset="100%" stop-color="#39b7fa"/></linearGradient></defs>'
+            : '';
+        return (
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 164.04" class="' +
+          (className || '') +
+          '" role="img" aria-label="Isotipo TransferIA">' +
+          defs +
+          '<path fill="' +
+          fill +
+          '" d="M34.43,0L0,34.7v129.34h85.73l77.27-77.7V0H34.43ZM154.49,77.73l-34.3,34.49v-43.37l-7.45,7.51.12.21-.73.4-69.22,69.77-25.64.15v-69.22l18.96-19.07,15.38-15.48v-.06l-.15-34.58,103.03.13V77.73Z"/>' +
+          '<polygon fill="' +
+          fill +
+          '" points="94.58 43.12 51.61 43.12 51.52 86.55 94.58 43.12"/>' +
+          '</svg>'
+        );
+      }
+
+      function transferIAHorizontalLogoSvg(variant) {
+        const uid = Math.random().toString(36).slice(2, 7);
+        const gradIsoId = 'hLogoIso-' + uid;
+        const gradIaId = 'hLogoIa-' + uid;
+        const wordFill = variant === 'white' ? '#ffffff' : '#000000';
+        const isoFill = variant === 'white' ? '#ffffff' : 'url(#' + gradIsoId + ')';
+        const iaFill = variant === 'white' ? '#ffffff' : 'url(#' + gradIaId + ')';
+        const defs =
+          variant !== 'white'
+            ? '<defs><linearGradient id="' +
+              gradIsoId +
+              '" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9e3efc"/><stop offset="100%" stop-color="#39b7fa"/></linearGradient><linearGradient id="' +
+              gradIaId +
+              '" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#9e3efc"/><stop offset="100%" stop-color="#39b7fa"/></linearGradient></defs>'
+            : '';
+
+        return (
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800.61 164.04" class="header-logo-svg" role="img" aria-label="TransferIA">' +
+          defs +
+          '<g>' +
+          '<path fill="' + wordFill + '" d="M357.34,120.82c-.57-1.7-.99-4.11-1.13-6.23-4.36,4.81-11.68,8.07-20.97,8.07-15.76,0-23.08-7.79-23.08-19.12,0-20.11,13.37-22.38,31.8-24.92,9.15-1.28,11.69-3.12,11.69-7.94,0-4.53-4.51-7.22-11.69-7.22-8.3,0-11.67,4.11-12.52,10.34h-17.03c.29-14.45,8.17-24.5,30.4-24.5s29.55,9.91,29.55,27.47v44.05H357.34ZM356.07,86.69c-1.83,1.84-5.07,2.83-11.82,4.11-10.41,1.98-13.79,4.95-13.79,10.9,0,5.24,3.09,7.79,8.86,7.79,9.43,0,16.47-6.94,16.61-15.15L356.07,86.69Z"/>' +
+          '<path fill="' + wordFill + '" d="M500.17,72.24c-.99-6.8-4.65-9.21-12.95-9.21-6.9,0-10.84,1.7-10.84,5.81s3.8,5.81,11.26,7.93c7.88,2.27,15.34,3.83,20.69,5.95,7.32,2.98,11.4,7.79,11.4,16.85,0,14.45-10.56,23.09-30.26,23.09-21.25,0-33.07-10.05-33.35-24.22h18.86c0,6.52,5.48,10.34,14.35,10.34,6.48,0,12.24-1.98,12.24-7.22,0-4.96-5.2-6.51-11.11-7.93-11.68-2.84-18.16-4.82-23.08-7.93-6.48-4.11-8.73-9.49-8.73-15.73,0-11.75,8.03-20.67,29.13-20.67,19.99,0,28.99,7.93,29.98,22.94H500.17Z"/>' +
+          '<path fill="' + wordFill + '" d="M581.36,90.79c.57,10.48,6.48,17.28,15.49,17.28,5.9,0,11.11-2.97,12.38-7.78h18.85c-4.22,14.3-15.61,22.37-30.39,22.37-23.08,0-34.62-12.75-34.62-37.95,0-21.53,12.24-35.41,33.49-35.41s32.51,13.88,32.51,41.49H581.36ZM610.21,79.18c-.28-10.34-7.03-15.29-14.21-15.29s-13.37,5.66-14.07,15.29H610.21Z"/>' +
+          '<path fill="' + iaFill + '" d="M685.5,120.82h19.56V26.78h-19.56V120.82ZM767.68,26.78h-22.66l-33.35,94.04h20.69l6.61-19.4h34.48l5.91,19.4h21.25L767.68,26.78ZM744.04,85.27l11.96-37.39h.14l11.68,37.39H744.04Z"/>' +
+          '<polygon fill="' + wordFill + '" points="276.61 26.78 200.62 26.78 200.62 43.21 228.76 43.21 228.76 120.82 248.32 120.82 248.32 43.21 260.28 43.21 276.61 26.78"/>' +
+          '<path fill="' + wordFill + '" d="M447.82,102.27v-29.75c0-15.15-9.71-23.22-22.94-23.22-11.12,0-18.15,4.25-22.37,12.03v-10.19h-17.45v69.68h18.29v-39.94c0-10.62,4.65-16,14.21-16,8.73,0,11.83,2.97,11.83,13.73v42.21L447.82,102.27Z"/>' +
+          '<path fill="' + wordFill + '" d="M307.24,49.3c-7.46,0-14.5.85-20.55,10.19v-8.35h-17.17v69.68h.05l18.25-18.36v-17.9c0-11.19,5.48-16.85,16.74-16.85q2.53,0,5.07.42v-18.83H307.24Z"/>' +
+          '<path fill="' + wordFill + '" d="M550.12,51.14c0-8.07,2.11-10.63,11.4-10.63v-14.86c-19.7,0-29.41,8.49-29.41,25.49h-10.27v13.03h10.27v55.44l18.01-18.13v-37.31h11.82v-13.03H550.12Z"/>' +
+          '<path fill="' + wordFill + '" d="M675.79,49.3c-7.46,0-14.5.85-20.55,10.19v-8.35h-17.16v69.68l18.29-18.41v-17.85c0-11.19,5.49-16.85,16.74-16.85q2.54,0,5.07.42v-18.83H675.79Z"/>' +
+          '<path fill="' + isoFill + '" d="M112.74,76.36l-.61.61.73-.4L112.74,76.36Z"/>' +
+          '<g>' +
+          '<path fill="' + isoFill + '" d="M34.43,0L0,34.7v129.34h85.73l77.27-77.7V0H34.43ZM154.49,77.73l-34.3,34.49v-43.37l-7.45,7.51.12.21-.73.4-69.22,69.77-25.64.15v-69.22l18.96-19.07,15.38-15.48v-.06l-.15-34.58,103.03.13V77.73Z"/>' +
+          '<polygon fill="' + isoFill + '" points="94.58 43.12 51.61 43.12 51.52 86.55 94.58 43.12"/>' +
+          '</g></g></svg>'
+        );
+      }
+
+      function transferIAVerticalLogoSvg() {
+        return (
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895.7 552.65" class="cover-logo-svg" role="img" aria-label="TransferIA — Confianza que se transfiere">' +
+          '<g>' +
+          '<path fill="#ffffff" d="M235.56,468.17c-.85-2.56-1.48-6.18-1.69-9.37-6.56,7.24-17.56,12.14-31.52,12.14-23.69,0-34.69-11.71-34.69-28.74,0-30.23,20.09-33.64,47.8-37.47,13.75-1.92,17.56-4.68,17.56-11.92,0-6.81-6.77-10.86-17.56-10.86-12.48,0-17.55,6.18-18.82,15.54h-25.6c.43-21.71,12.27-36.83,45.69-36.83s44.42,14.9,44.42,41.3v66.21H235.56ZM233.65,416.86c-2.75,2.77-7.61,4.26-17.76,6.18-15.66,2.98-20.73,7.45-20.73,16.39,0,7.88,4.65,11.71,13.32,11.71,14.17,0,24.75-10.43,24.96-22.78L233.65,416.86Z"/>' +
+          '<path fill="#ffffff" d="M450.25,395.15c-1.49-10.22-6.98-13.84-19.47-13.84-10.36,0-16.28,2.56-16.28,8.73s5.71,8.73,16.92,11.92c11.85,3.41,23.06,5.75,31.09,8.94,11,4.47,17.14,11.71,17.14,25.34,0,21.71-15.87,34.7-45.48,34.7-31.94,0-49.71-15.12-50.13-36.41h28.34c0,9.8,8.25,15.54,21.58,15.54,9.73,0,18.4-2.98,18.4-10.85,0-7.45-7.83-9.8-16.71-11.92-17.56-4.26-27.29-7.24-34.69-11.93-9.73-6.17-13.11-14.26-13.11-23.63,0-17.67,12.05-31.08,43.78-31.08,30.04,0,43.57,11.92,45.06,34.49H450.25Z"/>' +
+          '<path fill="#ffffff" d="M572.29,423.04c.84,15.75,9.73,25.97,23.27,25.97,8.88,0,16.71-4.47,18.61-11.71h28.34c-6.34,21.5-23.48,33.64-45.69,33.64-34.68,0-52.03-19.16-52.03-57.06,0-32.35,18.4-53.22,50.34-53.22s48.86,20.87,48.86,62.38H572.29ZM615.65,405.58c-.42-15.54-10.58-22.99-21.36-22.99s-20.1,8.52-21.16,22.99H615.65Z"/>' +
+          '<rect fill="#ffffff" x="728.81" y="326.81" width="29.4" height="141.35"/>' +
+          '<path fill="#ffffff" d="M828.65,358.53h.21l17.56,56.2h-35.75L828.65,358.53ZM812.15,326.81l-50.13,141.36h31.1l9.94-29.17h51.82l8.88,29.17h31.94l-49.49-141.36H812.15Z"/>' +
+          '<polygon fill="#ffffff" points="114.22 326.81 0 326.81 0 351.51 42.3 351.51 42.3 468.17 71.7 468.17 71.7 351.51 89.68 351.51 114.22 326.81"/>' +
+          '<path fill="#ffffff" d="M371.56,440.28v-44.7c0-22.78-14.59-34.92-34.48-34.92-16.71,0-27.28,6.39-33.63,18.1v-15.33h-26.23v104.74h27.5v-60.04c0-15.96,6.98-24.05,21.36-24.05,13.12,0,17.77,4.47,17.77,20.65v63.44L371.56,440.28Z"/>' +
+          '<path fill="#ffffff" d="M160.25,360.66c-11.21,0-21.78,1.28-30.88,15.33v-12.56h-25.8v104.74h.07l27.43-27.61v-26.89c0-16.82,8.24-25.33,25.17-25.33q3.8,0,7.61.64v-28.32H160.25Z"/>' +
+          '<path fill="#ffffff" d="M525.33,363.43c0-12.13,3.17-15.97,17.13-15.97v-22.35c-29.61,0-44.2,12.77-44.2,38.32h-15.44v19.59h15.44v83.33l27.07-27.25v-56.08h17.77v-19.59H525.33Z"/>' +
+          '<path fill="#ffffff" d="M714.22,360.66c-11.21,0-21.79,1.28-30.89,15.33v-12.56h-25.8v104.74l27.5-27.68v-26.82c0-16.82,8.24-25.33,25.17-25.33q3.8,0,7.61.64v-28.32H714.22Z"/>' +
+          '<text fill="#ffffff" x="447.85" y="538.14" text-anchor="middle" style="font-family: Outfit, Arial, sans-serif; font-size: 53.36px; font-weight: 200; letter-spacing: -0.01em;">Confianza que se transfiere</text>' +
+          '<path fill="#ffffff" d="M339.74,134.47l59.41-59.84-.27-59.94,178.35.2v119.66l-59.37,59.7v-75.04l-133.73,134.82-44.39.27V134.47ZM369.4.02l-59.55,60.03-.02,223.94h148.36l133.81-134.51V0L369.4.02Z"/>' +
+          '<polygon fill="#ffffff" points="399.01 149.82 473.54 74.69 399.15 74.63 399.01 149.82"/>' +
+          '</g></svg>'
+        );
+      }
+
+      /* Íconos 3D Slides 3 y 4 */
+      function renderCounterPainIcon(id) {
+        if (id === 'fake-receipt') {
+          return (
+            '<svg viewBox="0 0 88 88" class="icon-3d-svg" aria-hidden="true">' +
+            '<defs><linearGradient id="cp3d-paper-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#cc99ff"/></linearGradient>' +
+            '<linearGradient id="cp3d-paper-side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9e3efc"/><stop offset="100%" stop-color="#39b7fa"/></linearGradient>' +
+            '<linearGradient id="cp3d-badge" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#b96bff"/><stop offset="100%" stop-color="#6f22d2"/></linearGradient></defs>' +
+            '<rect x="24" y="16" width="44" height="56" rx="11" fill="url(#cp3d-paper-side)" opacity="0.45"/>' +
+            '<rect x="18" y="12" width="44" height="56" rx="11" fill="url(#cp3d-paper-bg)" stroke="#ffffff" stroke-width="2"/>' +
+            '<rect x="26" y="24" width="24" height="5" rx="2.5" fill="#9e3efc" opacity="0.35"/>' +
+            '<rect x="26" y="34" width="28" height="4" rx="2" fill="#39b7fa" opacity="0.55"/>' +
+            '<rect x="26" y="43" width="18" height="4" rx="2" fill="#9e3efc" opacity="0.3"/>' +
+            '<rect x="26" y="53" width="26" height="6" rx="3" fill="url(#cp3d-paper-side)" opacity="0.85"/>' +
+            '<circle cx="62" cy="58" r="15" fill="url(#cp3d-badge)" stroke="#ffffff" stroke-width="2.5"/>' +
+            '<path d="M56.5 52.5L67.5 63.5M67.5 52.5L56.5 63.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/></svg>'
+          );
+        }
+        if (id === 'borrowed-phone') {
+          return (
+            '<svg viewBox="0 0 88 88" class="icon-3d-svg" aria-hidden="true">' +
+            '<defs><linearGradient id="cp3d-phone-body" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9e3efc"/><stop offset="100%" stop-color="#39b7fa"/></linearGradient>' +
+            '<linearGradient id="cp3d-phone-screen" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#ccffff"/><stop offset="100%" stop-color="#d9c6ff"/></linearGradient></defs>' +
+            '<rect x="28" y="13" width="38" height="64" rx="12" fill="#280a5c" opacity="0.22"/>' +
+            '<rect x="23" y="10" width="38" height="64" rx="12" fill="url(#cp3d-phone-body)" stroke="#ffffff" stroke-width="2"/>' +
+            '<rect x="28" y="16" width="28" height="48" rx="7" fill="url(#cp3d-phone-screen)"/>' +
+            '<rect x="37" y="13" width="10" height="2.4" rx="1.2" fill="#ffffff" opacity="0.85"/>' +
+            '<circle cx="42" cy="68.5" r="2.2" fill="#ffffff" opacity="0.9"/>' +
+            '<rect x="33" y="25" width="18" height="10" rx="4" fill="#9e3efc" opacity="0.22"/>' +
+            '<rect x="33" y="40" width="14" height="4" rx="2" fill="#39b7fa"/>' +
+            '<rect x="33" y="48" width="18" height="4" rx="2" fill="#9e3efc" opacity="0.45"/>' +
+            '<circle cx="61" cy="24" r="10" fill="#ffffff" stroke="#39b7fa" stroke-width="2.5"/>' +
+            '<path d="M58 24H64M61 21V27" stroke="#9e3efc" stroke-width="2.6" stroke-linecap="round"/></svg>'
+          );
+        }
+        if (id === 'slow-lines') {
+          return (
+            '<svg viewBox="0 0 88 88" class="icon-3d-svg" aria-hidden="true">' +
+            '<defs><linearGradient id="cp3d-cap" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9e3efc"/><stop offset="100%" stop-color="#39b7fa"/></linearGradient>' +
+            '<linearGradient id="cp3d-glass" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#ccffff"/><stop offset="100%" stop-color="#cc99ff"/></linearGradient></defs>' +
+            '<path d="M27 20H61V25C61 36 50 41 47 44C50 47 61 52 61 63V68H27V63C27 52 38 47 41 44C38 41 27 36 27 25V20Z" fill="url(#cp3d-glass)" stroke="#ffffff" stroke-width="2.2"/>' +
+            '<path d="M33 27H55C54 34 47 38 44 40C41 38 34 34 33 27Z" fill="#9e3efc" opacity="0.72"/>' +
+            '<path d="M34 62C36 55 41 52 44 51C47 52 52 55 54 62H34Z" fill="#39b7fa" opacity="0.88"/>' +
+            '<line x1="44" y1="41" x2="44" y2="52" stroke="#39b7fa" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<rect x="21" y="13" width="46" height="9" rx="4.5" fill="url(#cp3d-cap)" stroke="#ffffff" stroke-width="1.8"/>' +
+            '<rect x="21" y="66" width="46" height="9" rx="4.5" fill="url(#cp3d-cap)" stroke="#ffffff" stroke-width="1.8"/></svg>'
+          );
+        }
+        return (
+          '<svg viewBox="0 0 88 88" class="icon-3d-svg" aria-hidden="true">' +
+          '<defs><linearGradient id="cp3d-moon" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ccffff"/><stop offset="45%" stop-color="#39b7fa"/><stop offset="100%" stop-color="#9e3efc"/></linearGradient>' +
+          '<linearGradient id="cp3d-star" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cc99ff"/></linearGradient></defs>' +
+          '<path d="M52 15C35.5 16.5 23 30.5 23 47.5C23 65 37.5 76 54.5 73.5C63.5 72.2 70.5 66.8 74 60C65.5 62.5 55.5 59.5 49.5 52C42.5 43.2 43.5 27.5 52 15Z" fill="url(#cp3d-moon)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<path d="M64 21L66.8 27.2L73 30L66.8 32.8L64 39L61.2 32.8L55 30L61.2 27.2L64 21Z" fill="url(#cp3d-star)" stroke="#ffffff" stroke-width="1.4"/>' +
+          '<circle cx="54" cy="44" r="3.6" fill="#ffffff" opacity="0.92"/></svg>'
+        );
+      }
+
+      function renderHowItWorksIcon(step) {
+        if (step === 1) {
+          return (
+            '<svg viewBox="0 0 88 88" class="icon-3d-svg" aria-hidden="true">' +
+            '<defs><linearGradient id="hw3d-cam-body" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9e3efc"/><stop offset="100%" stop-color="#39b7fa"/></linearGradient>' +
+            '<linearGradient id="hw3d-lens" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#ccffff"/><stop offset="100%" stop-color="#cc99ff"/></linearGradient></defs>' +
+            '<rect x="28" y="18" width="22" height="12" rx="5" fill="#9e3efc"/>' +
+            '<rect x="14" y="25" width="60" height="44" rx="14" fill="url(#hw3d-cam-body)" stroke="#ffffff" stroke-width="2.2"/>' +
+            '<circle cx="44" cy="47" r="15" fill="url(#hw3d-lens)" stroke="#ffffff" stroke-width="2.4"/>' +
+            '<circle cx="44" cy="47" r="8.5" fill="#9e3efc" opacity="0.85"/>' +
+            '<circle cx="41" cy="43.5" r="3" fill="#ffffff"/>' +
+            '<circle cx="62" cy="35" r="3.5" fill="#ccffff"/></svg>'
+          );
+        }
+        if (step === 2) {
+          return (
+            '<svg viewBox="0 0 88 88" class="icon-3d-svg" aria-hidden="true">' +
+            '<defs><linearGradient id="hw3d-bell" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#39b7fa"/><stop offset="55%" stop-color="#7272fb"/><stop offset="100%" stop-color="#9e3efc"/></linearGradient>' +
+            '<linearGradient id="hw3d-env" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ccffff"/></linearGradient></defs>' +
+            '<circle cx="42" cy="18" r="5" fill="#9e3efc"/>' +
+            '<path d="M42 20C30 20 23 29 23 41V52L17 59H67L61 52V41C61 29 54 20 42 20Z" fill="url(#hw3d-bell)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>' +
+            '<circle cx="42" cy="64" r="6" fill="#cc99ff" stroke="#ffffff" stroke-width="1.8"/>' +
+            '<rect x="46" y="44" width="30" height="22" rx="7" fill="url(#hw3d-env)" stroke="#39b7fa" stroke-width="2"/>' +
+            '<path d="M49 48L61 57L73 48" fill="none" stroke="#9e3efc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          );
+        }
+        return (
+          '<svg viewBox="0 0 88 88" class="icon-3d-svg" aria-hidden="true">' +
+          '<defs><linearGradient id="hw3d-wa" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9e3efc"/><stop offset="50%" stop-color="#5e82fb"/><stop offset="100%" stop-color="#39b7fa"/></linearGradient>' +
+          '<linearGradient id="hw3d-check" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ccffff"/></linearGradient></defs>' +
+          '<path d="M44 15C27.5 15 15 26.8 15 41.8C15 48.2 17.3 54.1 21.2 58.8L17.5 72.5L32.2 68.5C35.9 69.8 39.9 70.6 44 70.6C60.5 70.6 73 58.8 73 43.8C73 27.8 60.5 15 44 15Z" fill="url(#hw3d-wa)" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>' +
+          '<path d="M31 44.5L39.5 52.5L57 35" fill="none" stroke="url(#hw3d-check)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        );
+      }
+
+      /* =========================================================================
+       * 5. HELPER TARJETAS LIQUID GLASS Y FONDOS AMBIENTALES
+       * ========================================================================= */
+
+      function renderGlassCard(opts) {
+        const motionClass =
+          opts.motion === 'calm'
+            ? 'lg-motion-calm'
+            : opts.motion === 'frosted'
+            ? 'lg-motion-frosted'
+            : opts.motion === 'acoustic'
+            ? 'lg-motion-acoustic'
+            : opts.motion === 'editorial'
+            ? 'lg-motion-editorial'
+            : 'lg-motion-orbit';
+
+        const thickClass = opts.thick ? ' liquid-glass-thick' : '';
+        const activeClass = opts.isSelected ? ' liquid-glass-active' : '';
+        const showOrbit = opts.motion === 'orbit';
+        const showAcoustic = opts.motion === 'acoustic';
+        const showEditorial = opts.motion === 'editorial';
+
+        return (
+          '<div role="button" tabindex="0" ' +
+          (opts.dataAttrs || '') +
+          ' style="--beam-delay:' +
+          (opts.beamDelay || '0s') +
+          '" class="liquid-glass-card liquid-glass-light ' +
+          motionClass +
+          thickClass +
+          activeClass +
+          '" style="cursor:pointer">' +
+          (showOrbit ? '<span class="liquid-border-beam" aria-hidden="true"></span>' : '') +
+          (showOrbit ? '<span class="liquid-glass-sheen" aria-hidden="true"></span>' : '') +
+          (showAcoustic
+            ? '<span aria-hidden="true" class="acoustic-bar brand-gradient"></span>'
+            : '') +
+          (showEditorial
+            ? '<span aria-hidden="true" class="editorial-bar brand-gradient"></span>'
+            : '') +
+          '<div class="cursor-glow" aria-hidden="true"></div>' +
+          '<div class="card-inner-z">' +
+          opts.content +
+          '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderBackdrop(slideIdx) {
+        if (slideIdx === 0 || slideIdx === 9) {
+          return (
+            '<div class="ambient-orb" style="top:-6rem;left:-6rem;width:420px;height:420px;background:rgba(204,153,255,0.35);filter:blur(130px)"></div>' +
+            '<div class="ambient-orb" style="bottom:-6rem;right:-6rem;width:440px;height:440px;background:rgba(204,255,255,0.35);filter:blur(130px)"></div>'
+          );
+        }
+        return (
+          '<div class="ambient-orb" style="top:-5rem;left:6%;width:380px;height:380px;background:rgba(204,153,255,0.38);filter:blur(110px)"></div>' +
+          '<div class="ambient-orb" style="top:24%;left:40%;width:340px;height:340px;background:rgba(57,183,250,0.24);filter:blur(110px)"></div>' +
+          '<div class="ambient-orb" style="bottom:-5rem;right:6%;width:420px;height:420px;background:rgba(204,255,255,0.7);filter:blur(105px)"></div>' +
+          transferIAIsotypeSvg('ambient-watermark', 'color')
+        );
+      }
+
+      /* =========================================================================
+       * 6. RENDERIZADO DE LAS 10 DIAPOSITIVAS
+       * ========================================================================= */
+
+      function renderSlide1() {
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="cover-box">' +
+          '<div style="width:100%" class="animate-cover-float">' +
+          transferIAVerticalLogoSvg() +
+          '</div></div></div>'
+        );
+      }
+
+      function renderSlide2() {
+        const cardsHtml = ORIGIN_ITEMS.map(function (item, idx) {
+          const isSelected = state.slide2Selected === idx;
+          const inner =
+            '<div class="pad-card-lg">' +
+            '<div class="icon-box">' +
+            iconSvg(item.icon, 24, 1.9) +
+            '</div>' +
+            '<h3 class="card-title card-title-aligned">' +
+            item.title +
+            '</h3>' +
+            '<p class="card-desc">' +
+            item.description +
+            '</p>' +
+            '</div>';
+
+          return (
+            '<div style="height:100%;--delay:' +
+            (0.2 + idx * 0.1) +
+            's" class="reveal-up">' +
+            renderGlassCard({
+              isSelected: isSelected,
+              motion: 'calm',
+              thick: true,
+              dataAttrs: 'data-slide2-idx="' + idx + '"',
+              content: inner,
+            }) +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="deck-shell section-stack">' +
+          '<div class="reveal-up" style="--delay:0.06s">' +
+          '<h2 class="slide-title">¿Cómo nace <span class="brand-gradient-text">Transfer IA?</span></h2>' +
+          '<p class="slide-subtitle">Más que leer un pantallazo, respaldamos los ingresos de tu negocio.</p>' +
+          '</div>' +
+          '<div class="grid-3-equal">' +
+          cardsHtml +
+          '</div></div></div>'
+        );
+      }
+
+      function renderSlide3() {
+        const cardsHtml = COUNTER_PAINS.map(function (item, idx) {
+          const isSelected = state.slide3Focused === item.id;
+          const inner =
+            '<div class="pain-card-body">' +
+            '<div class="icon-box-3d">' +
+            '<div class="animate-icon-float float-delay-' +
+            idx +
+            '">' +
+            renderCounterPainIcon(item.id) +
+            '</div></div>' +
+            '<p class="pain-text">' +
+            item.text +
+            '</p>' +
+            '</div>';
+
+          return (
+            '<div style="height:100%;--delay:' +
+            (0.16 + idx * 0.09) +
+            's" class="reveal-up">' +
+            renderGlassCard({
+              isSelected: isSelected,
+              motion: 'frosted',
+              dataAttrs: 'data-slide3-id="' + item.id + '"',
+              content: inner,
+            }) +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="deck-shell section-stack">' +
+          '<div class="reveal-up" style="--delay:0.06s">' +
+          '<h2 class="slide-title slide-title-deep">¡Lo que pasa hoy en tu mostrador!</h2>' +
+          '</div>' +
+          '<div class="grid-2-equal">' +
+          cardsHtml +
+          '</div></div></div>'
+        );
+      }
+
+      function renderSlide4() {
+        const activeStep = state.slide4Step;
+        const progressRatio = activeStep / (HOW_IT_WORKS_STEPS.length - 1);
+
+        const chevronsHtml = [33.333, 66.666]
+          .map(function (leftPct, i) {
+            const passed = activeStep > i;
+            return (
+              '<div style="left:' +
+              leftPct +
+              '%" class="timeline-chevron' +
+              (passed ? ' passed' : '') +
+              '" aria-hidden="true">' +
+              iconSvg('chevron-right', 15, 2.3) +
+              '</div>'
+            );
+          })
+          .join('');
+
+        const desktopStepsHtml = HOW_IT_WORKS_STEPS.map(function (item, idx) {
+          const isActive = activeStep === idx;
+          const isReached = activeStep >= idx;
+
+          return (
+            '<button type="button" data-slide4-step="' +
+            idx +
+            '" style="--delay:' +
+            (0.18 + idx * 0.14) +
+            's" class="timeline-step-btn reveal-up">' +
+            '<div class="step-badge-wrap">' +
+            (isActive
+              ? '<span class="step-badge-halo brand-gradient" aria-hidden="true"></span>'
+              : '') +
+            '<div class="step-circle' +
+            (isActive ? ' active' : isReached ? ' reached' : '') +
+            '">' +
+            item.step +
+            '</div></div>' +
+            '<div class="step-stem' +
+            (isActive ? ' active' : isReached ? ' reached' : '') +
+            '" aria-hidden="true"></div>' +
+            '<div style="width:100%;padding:0 0.5rem">' +
+            '<div class="timeline-icon-box' +
+            (isActive ? ' active' : '') +
+            '">' +
+            '<div class="animate-icon-float float-delay-' +
+            idx +
+            '">' +
+            renderHowItWorksIcon(item.step) +
+            '</div></div>' +
+            '<p class="timeline-step-text' +
+            (isActive ? ' active' : '') +
+            '">' +
+            item.text +
+            '</p>' +
+            '<div class="timeline-underline' +
+            (isActive ? ' active' : '') +
+            '" aria-hidden="true"></div>' +
+            '</div></button>'
+          );
+        }).join('');
+
+        const mobileStepsHtml = HOW_IT_WORKS_STEPS.map(function (item, idx) {
+          const isActive = activeStep === idx;
+          const isReached = activeStep >= idx;
+
+          return (
+            '<button type="button" data-slide4-step="' +
+            idx +
+            '" style="--delay:' +
+            (0.16 + idx * 0.12) +
+            's" class="timeline-mobile-btn reveal-up">' +
+            '<div class="step-circle-mobile' +
+            (isActive ? ' active' : isReached ? ' reached' : '') +
+            '">' +
+            item.step +
+            '</div>' +
+            '<div class="timeline-mobile-card">' +
+            '<div style="flex-shrink:0">' +
+            renderHowItWorksIcon(item.step) +
+            '</div>' +
+            '<p class="timeline-step-text' +
+            (isActive ? ' active' : '') +
+            '" style="font-size:0.95rem">' +
+            item.text +
+            '</p>' +
+            '</div></button>'
+          );
+        }).join('');
+
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="deck-shell section-stack">' +
+          '<div class="reveal-up" style="--delay:0.06s">' +
+          '<h2 class="slide-title">¿Cómo funciona <span class="brand-gradient-text">Transfer IA?</span></h2>' +
+          '</div>' +
+          '<div class="timeline-desktop">' +
+          '<div class="timeline-track" aria-hidden="true">' +
+          '<div class="timeline-fill brand-gradient" style="width:' +
+          progressRatio * 100 +
+          '%"></div>' +
+          '<div class="timeline-flow-beam"></div>' +
+          '</div>' +
+          chevronsHtml +
+          '<div class="timeline-grid">' +
+          desktopStepsHtml +
+          '</div></div>' +
+          '<div class="timeline-mobile">' +
+          '<div class="timeline-mobile-track" aria-hidden="true">' +
+          '<div class="brand-gradient" style="width:100%;height:' +
+          progressRatio * 100 +
+          '%;transition:height 0.45s ease"></div>' +
+          '</div>' +
+          mobileStepsHtml +
+          '</div></div></div>'
+        );
+      }
+
+      function renderSlide5() {
+        const cardsHtml = CONTROL_CENTER_ITEMS.map(function (item, idx) {
+          const isSelected = state.slide5Selected === item.id;
+          const inner =
+            '<div class="pad-card-lg">' +
+            '<div class="icon-box">' +
+            iconSvg(item.icon, 26, 1.9) +
+            '</div>' +
+            '<h3 class="card-title card-title-aligned">' +
+            item.title +
+            '</h3>' +
+            '<p class="card-desc">' +
+            item.description +
+            '</p>' +
+            '</div>';
+
+          return (
+            '<div style="height:100%;--delay:' +
+            (0.18 + idx * 0.12) +
+            's" class="reveal-up">' +
+            '<div style="height:100%" class="animate-glass-bob float-delay-' +
+            idx +
+            '">' +
+            renderGlassCard({
+              isSelected: isSelected,
+              motion: 'orbit',
+              thick: true,
+              beamDelay: idx * -2.1 + 's',
+              dataAttrs: 'data-slide5-id="' + item.id + '"',
+              content: inner,
+            }) +
+            '</div></div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="deck-shell section-stack">' +
+          '<div class="reveal-up" style="--delay:0.06s">' +
+          '<h2 class="slide-title">El Centro de Control de tus ingresos, <span class="brand-gradient-text">¡Estés donde estés!</span></h2>' +
+          '</div>' +
+          '<div class="grid-3-equal">' +
+          cardsHtml +
+          '</div></div></div>'
+        );
+      }
+
+      function renderSlide6() {
+        const itemsHtml = SONIA_ITEMS.map(function (item, idx) {
+          const isSelected = state.slide6Selected === item.id;
+          const inner =
+            '<div class="acoustic-item-body">' +
+            '<div style="flex-shrink:0">' +
+            '<div class="acoustic-icon' +
+            (isSelected ? ' active' : '') +
+            '">' +
+            iconSvg(item.icon, 22, 1.9) +
+            '</div></div>' +
+            '<div>' +
+            '<h3 class="card-title">' +
+            item.title +
+            '</h3>' +
+            '<p class="card-desc" style="margin-top:0.3rem">' +
+            item.description +
+            '</p>' +
+            '</div></div>';
+
+          return (
+            '<div style="--delay:' +
+            (0.22 + idx * 0.1) +
+            's" class="reveal-up">' +
+            renderGlassCard({
+              isSelected: isSelected,
+              motion: 'acoustic',
+              dataAttrs: 'data-slide6-id="' + item.id + '"',
+              content: inner,
+            }) +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="deck-shell">' +
+          '<div class="grid-sonia-hero">' +
+          '<div class="reveal-up" style="--delay:0.08s">' +
+          renderSoniaVisual(false) +
+          '</div>' +
+          '<div class="section-stack" style="gap:1.15rem">' +
+          '<div class="reveal-up" style="--delay:0.14s">' +
+          '<h2 class="slide-title-sonia">' +
+          '¿Vendes en mostrador físico?<br />' +
+          '<span class="brand-gradient-text sonia-title-highlight">Conoce a SonIA</span>' +
+          '</h2></div>' +
+          '<div class="acoustic-list">' +
+          itemsHtml +
+          '</div></div></div></div></div>'
+        );
+      }
+
+      function renderSlide7() {
+        const cardsHtml = DIFFERENTIAL_ITEMS.map(function (item, idx) {
+          const isSelected = state.slide7Selected === idx;
+          const spanClass = idx < 3 ? 'diff-span-2' : 'diff-span-3';
+          const inner =
+            '<div class="diff-card-body">' +
+            '<div class="diff-icon' +
+            (isSelected ? ' active' : '') +
+            '">' +
+            iconSvg(item.icon, 22, 1.9) +
+            '</div>' +
+            '<div>' +
+            '<h3 class="card-title">' +
+            item.title +
+            '</h3>' +
+            '<p class="card-desc" style="margin-top:0.35rem">' +
+            item.description +
+            '</p>' +
+            '</div></div>';
+
+          return (
+            '<div class="' +
+            spanClass +
+            ' reveal-up" style="height:100%;--delay:' +
+            (0.14 + idx * 0.08) +
+            's">' +
+            renderGlassCard({
+              isSelected: isSelected,
+              motion: 'editorial',
+              dataAttrs: 'data-slide7-idx="' + idx + '"',
+              content: inner,
+            }) +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="deck-shell section-stack">' +
+          '<div class="reveal-up" style="--delay:0.06s">' +
+          '<h2 class="slide-title">Nuestro Diferencial <span class="brand-gradient-text">#1</span></h2>' +
+          '</div>' +
+          '<div class="grid-diff">' +
+          cardsHtml +
+          '</div></div></div>'
+        );
+      }
+
+      function renderPricingCard(item, idx, extraClass) {
+        const cardClass = item.featured
+          ? 'pricing-card pricing-card-featured'
+          : 'pricing-card pricing-card-white';
+        const badgeHtml = item.featured
+          ? '<span class="pricing-badge">⭐ ' + (item.badge || 'El más elegido') + '</span>'
+          : '';
+        const featuresHtml = item.features
+          .map(function (feat) {
+            return (
+              '<li class="plan-feature-item">' +
+              iconSvg('check', 17, 2.2) +
+              '<span>' +
+              feat +
+              '</span>' +
+              '</li>'
+            );
+          })
+          .join('');
+
+        return (
+          '<div class="reveal-up ' +
+          (extraClass || '') +
+          '" style="height:100%;--delay:' +
+          (0.18 + idx * 0.1) +
+          's">' +
+          '<div role="button" tabindex="0" data-plan-select="' +
+          item.plan +
+          '" class="' +
+          cardClass +
+          '">' +
+          badgeHtml +
+          '<div>' +
+          '<h3 class="plan-name">' +
+          item.plan +
+          '</h3>' +
+          '<p class="plan-ideal">' +
+          item.idealFor +
+          '</p>' +
+          '</div>' +
+          '<div class="plan-price-row">' +
+          '<span class="price-amount">' +
+          item.price +
+          '</span>' +
+          '<span class="price-period">' +
+          item.period +
+          '</span>' +
+          '</div>' +
+          '<ul class="plan-features">' +
+          featuresHtml +
+          '</ul></div></div>'
+        );
+      }
+
+      function renderSlide8() {
+        const cardsHtml = PRICING_PLANS.map(function (item, idx) {
+          return renderPricingCard(item, idx);
+        }).join('');
+
+        const notes = [
+          {
+            icon: 'credit-card',
+            html: 'Pago seguro con <strong>ePayco</strong>.',
+          },
+          {
+            icon: 'percent',
+            html: 'Descuentos especiales <strong>10%</strong> trimestre <strong>15%</strong> semestre <strong>20%</strong> anualidad',
+          },
+          {
+            icon: 'building-2',
+            html: '¿Manejas mayor volumen? Pregunta por nuestro <strong>Plan Empresarial</strong>.',
+          },
+        ];
+
+        const notesHtml = notes
+          .map(function (n, idx) {
+            return (
+              '<div class="note-pill reveal-up" style="--delay:' +
+              (0.45 + idx * 0.08) +
+              's">' +
+              '<div class="note-icon-box">' +
+              iconSvg(n.icon, 20, 1.9) +
+              '</div>' +
+              '<span class="note-text">' +
+              n.html +
+              '</span></div>'
+            );
+          })
+          .join('');
+
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="deck-shell">' +
+          '<div class="reveal-up" style="--delay:0.06s">' +
+          '<h2 class="slide-title">Planes y Precios <span class="brand-gradient-text">al ritmo de tu negocio</span></h2>' +
+          '</div>' +
+          '<div class="grid-pricing-3">' +
+          cardsHtml +
+          '</div>' +
+          '<div class="grid-notes-3">' +
+          notesHtml +
+          '</div></div></div>'
+        );
+      }
+
+      function renderSlide9() {
+        const cardsHtml = PRICING_SONIA_PLANS.map(function (item, idx) {
+          return renderPricingCard(item, idx);
+        }).join('');
+
+        const notes = [
+          {
+            icon: 'percent',
+            html: 'Descuentos especiales <strong>10%</strong> trimestre <strong>15%</strong> semestre <strong>20%</strong> anualidad',
+          },
+          {
+            icon: 'sparkles',
+            html: '¿Tienes múltiples puntos y necesitas dispositivos SonIA adicionales? Pregunta por nuestros <strong>planes personalizados</strong>.',
+          },
+        ];
+
+        const notesHtml = notes
+          .map(function (n, idx) {
+            return (
+              '<div class="note-pill reveal-up" style="--delay:' +
+              (0.45 + idx * 0.08) +
+              's">' +
+              '<div class="note-icon-box">' +
+              iconSvg(n.icon, 20, 1.9) +
+              '</div>' +
+              '<span class="note-text">' +
+              n.html +
+              '</span></div>'
+            );
+          })
+          .join('');
+
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="deck-shell">' +
+          '<div class="reveal-up" style="--delay:0.06s">' +
+          '<h2 class="slide-title">¿Quieres que <span class="brand-gradient-text">SonIA</span> haga parte de tu equipo?</h2>' +
+          '</div>' +
+          '<div class="grid-sonia-pricing">' +
+          '<div class="reveal-up" style="--delay:0.12s">' +
+          renderSoniaVisual(true) +
+          '</div>' +
+          '<div class="grid-pricing-3 grid-pricing-3-flush">' +
+          cardsHtml +
+          '</div></div>' +
+          '<div class="grid-notes-2">' +
+          notesHtml +
+          '</div></div></div>'
+        );
+      }
+
+      function renderSlide10() {
+        return (
+          '<div class="slide-wrap">' +
+          '<div class="closing-box">' +
+          '<div class="reveal-up" style="--delay:0.06s">' +
+          transferIAIsotypeSvg('closing-iso', 'white') +
+          '</div>' +
+          '<h2 class="closing-title reveal-up" style="--delay:0.18s">¿Quieres probar?</h2>' +
+          '<div class="reveal-up" style="--delay:0.32s">' +
+          '<p class="closing-lead">Recibe una prueba gratis de 7 días.</p>' +
+          '<p class="closing-sub">Activala con el acompañamiento de nuestro equipo ¡Hoy mismo!</p>' +
+          '</div></div></div>'
+        );
+      }
+
+      /* =========================================================================
+       * 7. CONTROL DE DIAPOSITIVAS, EVENTOS Y NAVEGACIÓN
+       * ========================================================================= */
+
+      function isDarkTheme() {
+        return SLIDE_META[state.currentSlide].theme === 'brand';
+      }
+
+      function renderSlide(shouldAnimate) {
+        if (shouldAnimate === undefined) shouldAnimate = true;
+        const meta = SLIDE_META[state.currentSlide];
+        const dark = isDarkTheme();
+
+        els.root.className =
+          'deck-root font-outfit ' +
+          (meta.theme === 'brand'
+            ? 'brand-gradient'
+            : meta.theme === 'light-blue'
+            ? 'brand-light-blue-stage'
+            : 'bg-white-stage');
+
+        els.backdrop.innerHTML = renderBackdrop(state.currentSlide);
+
+        if (state.currentSlide === 0) {
+          els.headerLogo.innerHTML = '';
+        } else {
+          els.headerLogo.innerHTML =
+            '<button type="button" id="btn-home-logo" aria-label="Volver al inicio" class="header-logo-btn">' +
+            transferIAHorizontalLogoSvg(dark ? 'white' : 'color') +
+            '</button>';
+          const homeBtn = document.getElementById('btn-home-logo');
+          if (homeBtn) {
+            homeBtn.addEventListener('click', function () {
+              goToSlide(0);
+            });
+          }
+        }
+
+        const arrowTone = dark ? ' nav-arrow-dark' : ' nav-arrow-light';
+        els.btnPrev.className = 'nav-arrow nav-arrow-prev' + arrowTone;
+        els.btnNext.className = 'nav-arrow nav-arrow-next' + arrowTone;
+        els.btnPrev.innerHTML = iconSvg('chevron-left', 20, 2);
+        els.btnNext.innerHTML = iconSvg('chevron-right', 20, 2);
+        els.btnPrev.style.display = state.currentSlide > 0 ? '' : 'none';
+        els.btnNext.style.display = state.currentSlide < SLIDE_META.length - 1 ? '' : 'none';
+
+        els.btnPrevMobile.innerHTML = iconSvg('chevron-left', 17, 2.2);
+        els.btnNextMobile.innerHTML = iconSvg('chevron-right', 17, 2.2);
+        els.btnPrevMobile.className =
+          'mobile-nav-btn' +
+          (dark ? ' dark' : '') +
+          (state.currentSlide === 0 ? ' disabled' : '');
+        els.btnNextMobile.className =
+          'mobile-nav-btn' +
+          (dark ? ' dark' : '') +
+          (state.currentSlide === SLIDE_META.length - 1 ? ' disabled' : '');
+
+        const progressPercent = ((state.currentSlide + 1) / SLIDE_META.length) * 100;
+        els.progressTrack.className = 'progress-track' + (dark ? ' progress-track-dark' : '');
+        els.progressFill.className =
+          'progress-fill' + (dark ? '' : ' brand-gradient');
+        els.progressFill.style.backgroundColor = dark ? 'rgba(255,255,255,0.85)' : '';
+        els.progressFill.style.width = progressPercent + '%';
+
+        els.slideDots.innerHTML = SLIDE_META.map(function (slide, idx) {
+          const active = idx === state.currentSlide;
+          return (
+            '<button type="button" data-dot-idx="' +
+            idx +
+            '" aria-label="' +
+            slide.title +
+            '" class="dot-btn' +
+            (dark ? ' dark' : '') +
+            (active ? ' active' : '') +
+            '"></button>'
+          );
+        }).join('');
+
+        els.slideCounter.className = 'slide-counter' + (dark ? ' dark' : '');
+        els.slideCounter.innerHTML =
+          '<span>' +
+          String(state.currentSlide + 1).padStart(2, '0') +
+          '</span>' +
+          '<span style="opacity:0.45;margin:0 0.25rem">/</span>' +
+          '<span style="opacity:0.6">' +
+          String(SLIDE_META.length).padStart(2, '0') +
+          '</span>';
+
+        let html = '';
+        switch (state.currentSlide) {
+          case 0:
+            html = renderSlide1();
+            break;
+          case 1:
+            html = renderSlide2();
+            break;
+          case 2:
+            html = renderSlide3();
+            break;
+          case 3:
+            html = renderSlide4();
+            break;
+          case 4:
+            html = renderSlide5();
+            break;
+          case 5:
+            html = renderSlide6();
+            break;
+          case 6:
+            html = renderSlide7();
+            break;
+          case 7:
+            html = renderSlide8();
+            break;
+          case 8:
+            html = renderSlide9();
+            break;
+          case 9:
+            html = renderSlide10();
+            break;
+        }
+
+        let animClass = '';
+        if (shouldAnimate) {
+          if (state.transitionAxis === 'vertical') {
+            animClass = state.direction >= 0 ? 'slide-stage-down' : 'slide-stage-up';
+          } else {
+            animClass = state.direction >= 0 ? 'slide-stage-forward' : 'slide-stage-backward';
+          }
+        }
+
+        els.slideStage.className = 'deck-stage' + (animClass ? ' ' + animClass : '');
+
+        if (shouldAnimate) {
+          void els.slideStage.offsetWidth;
+        }
+        els.slideStage.innerHTML = html;
+
+        bindSlideInteractions();
+      }
+
+      function bindSlideInteractions() {
+        document.querySelectorAll('[data-dot-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            goToSlide(Number(btn.getAttribute('data-dot-idx')));
+          });
+        });
+
+        document.querySelectorAll('[data-slide2-idx]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const idx = Number(card.getAttribute('data-slide2-idx'));
+            state.slide2Selected = state.slide2Selected === idx ? null : idx;
+            renderSlide(false);
+          });
+        });
+
+        document.querySelectorAll('[data-slide3-id]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const id = card.getAttribute('data-slide3-id');
+            state.slide3Focused = state.slide3Focused === id ? null : id;
+            renderSlide(false);
+          });
+        });
+
+        document.querySelectorAll('[data-slide4-step]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.slide4Step = Number(btn.getAttribute('data-slide4-step'));
+            renderSlide(false);
+          });
+        });
+
+        document.querySelectorAll('[data-slide5-id]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const id = card.getAttribute('data-slide5-id');
+            state.slide5Selected = state.slide5Selected === id ? null : id;
+            renderSlide(false);
+          });
+        });
+
+        document.querySelectorAll('[data-slide6-id]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            state.slide6Selected = card.getAttribute('data-slide6-id');
+            renderSlide(false);
+          });
+        });
+
+        document.querySelectorAll('[data-slide7-idx]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const idx = Number(card.getAttribute('data-slide7-idx'));
+            state.slide7Selected = state.slide7Selected === idx ? null : idx;
+            renderSlide(false);
+          });
+        });
+
+        document.querySelectorAll('[data-plan-select]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            goToSlide(9);
+          });
+        });
+      }
+
+      function goToSlide(targetIdx, axis) {
+        const clamped = Math.max(0, Math.min(SLIDE_META.length - 1, targetIdx));
+        if (clamped === state.currentSlide) return;
+        state.transitionAxis = axis || 'horizontal';
+        state.direction = clamped > state.currentSlide ? 1 : -1;
+        state.currentSlide = clamped;
+        if (els.stageScroll) {
+          els.stageScroll.scrollTop = 0;
+        }
+        renderSlide(true);
+      }
+
+      function nextSlide(axis) {
+        if (state.currentSlide < SLIDE_META.length - 1) {
+          goToSlide(state.currentSlide + 1, axis);
+        }
+      }
+
+      function prevSlide(axis) {
+        if (state.currentSlide > 0) {
+          goToSlide(state.currentSlide - 1, axis);
+        }
+      }
+
+      function init() {
+        discoverSoniaImage();
+
+        els.btnPrev.addEventListener('click', function () {
+          prevSlide('horizontal');
+        });
+        els.btnNext.addEventListener('click', function () {
+          nextSlide('horizontal');
+        });
+        els.btnPrevMobile.addEventListener('click', function () {
+          prevSlide('horizontal');
+        });
+        els.btnNextMobile.addEventListener('click', function () {
+          nextSlide('horizontal');
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+            e.preventDefault();
+            nextSlide(e.key === 'ArrowDown' ? 'vertical' : 'horizontal');
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+            e.preventDefault();
+            prevSlide(e.key === 'ArrowUp' ? 'vertical' : 'horizontal');
+          } else if (e.key >= '1' && e.key <= '9') {
+            goToSlide(Number(e.key) - 1, 'horizontal');
+          } else if (e.key === '0') {
+            goToSlide(9, 'horizontal');
+          }
+        });
+
+        /* Scroll controlado: 1 diapositiva por gesto con bloqueo de inercia */
+        const wheelState = {
+          locked: false,
+          accum: 0,
+          lastDir: 0,
+          lastEventAt: 0,
+          unlockTimer: null,
+        };
+        const WHEEL_THRESHOLD = 65;
+        const WHEEL_LOCK_MS = 900;
+
+        window.addEventListener(
+          'wheel',
+          function (e) {
+            if (e.ctrlKey || e.metaKey) {
+              e.preventDefault();
+              return;
+            }
+
+            const now = Date.now();
+            const unitMultiplier =
+              e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1;
+            const dy = e.deltaY * unitMultiplier;
+
+            if (Math.abs(dy) < 4) return;
+            const dir = dy > 0 ? 1 : -1;
+
+            const scrollBox = els.stageScroll;
+            if (scrollBox && scrollBox.scrollHeight > scrollBox.clientHeight + 6) {
+              const atTop = scrollBox.scrollTop <= 2;
+              const atBottom =
+                scrollBox.scrollTop + scrollBox.clientHeight >= scrollBox.scrollHeight - 2;
+              if ((dir > 0 && !atBottom) || (dir < 0 && !atTop)) {
+                wheelState.accum = 0;
+                return;
+              }
+            }
+
+            e.preventDefault();
+
+            if (wheelState.locked) {
+              clearTimeout(wheelState.unlockTimer);
+              wheelState.unlockTimer = setTimeout(function () {
+                wheelState.locked = false;
+                wheelState.accum = 0;
+              }, 260);
+              return;
+            }
+
+            if (now - wheelState.lastEventAt > 240 || dir !== wheelState.lastDir) {
+              wheelState.accum = 0;
+            }
+
+            wheelState.lastEventAt = now;
+            wheelState.lastDir = dir;
+            wheelState.accum += dy;
+
+            if (Math.abs(wheelState.accum) >= WHEEL_THRESHOLD) {
+              wheelState.locked = true;
+              wheelState.accum = 0;
+              if (dir > 0) nextSlide('vertical');
+              else prevSlide('vertical');
+
+              clearTimeout(wheelState.unlockTimer);
+              wheelState.unlockTimer = setTimeout(function () {
+                wheelState.locked = false;
+              }, WHEEL_LOCK_MS);
+            }
+          },
+          { passive: false }
+        );
+
+        /* Gestos táctiles para celular (WhatsApp / Safari / Chrome móvil) */
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartScrollTop = 0;
+        let touchLocked = false;
+
+        els.root.addEventListener(
+          'touchstart',
+          function (e) {
+            const t = e.touches[0];
+            touchStartX = t.clientX;
+            touchStartY = t.clientY;
+            touchStartScrollTop = els.stageScroll ? els.stageScroll.scrollTop : 0;
+          },
+          { passive: true }
+        );
+
+        els.root.addEventListener(
+          'touchend',
+          function (e) {
+            if (touchLocked) return;
+            const t = e.changedTouches[0];
+            const dx = t.clientX - touchStartX;
+            const dy = t.clientY - touchStartY;
+
+            const scrollBox = els.stageScroll;
+            const hasInnerScroll =
+              scrollBox && scrollBox.scrollHeight > scrollBox.clientHeight + 8;
+
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+              touchLocked = true;
+              if (dx < 0) nextSlide('horizontal');
+              else prevSlide('horizontal');
+              setTimeout(function () {
+                touchLocked = false;
+              }, 420);
+              return;
+            }
+
+            if (!hasInnerScroll && Math.abs(dy) > 65 && Math.abs(dy) > Math.abs(dx) * 1.35) {
+              touchLocked = true;
+              if (dy < 0) nextSlide('vertical');
+              else prevSlide('vertical');
+              setTimeout(function () {
+                touchLocked = false;
+              }, 420);
+              return;
+            }
+
+            if (hasInnerScroll && Math.abs(dy) > 85 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+              const movedInternally = Math.abs(scrollBox.scrollTop - touchStartScrollTop) > 10;
+              if (movedInternally) return;
+              const atTop = scrollBox.scrollTop <= 2;
+              const atBottom =
+                scrollBox.scrollTop + scrollBox.clientHeight >= scrollBox.scrollHeight - 2;
+              if ((dy < 0 && atBottom) || (dy > 0 && atTop)) {
+                touchLocked = true;
+                if (dy < 0) nextSlide('vertical');
+                else prevSlide('vertical');
+                setTimeout(function () {
+                  touchLocked = false;
+                }, 450);
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        renderSlide(false);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
